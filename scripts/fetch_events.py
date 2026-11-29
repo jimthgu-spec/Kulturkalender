@@ -217,6 +217,9 @@ def guess_kind(*texts, default="konsert"):
     return default
 
 
+SPORT = re.compile(r"formula ?1|grand prix|\bf1\b|fotball|champions league|premier league|eliteserien|"
+                   r"\b(vm|em|ol)[- ]|håndball|ishockey|\bstorskjerm\b.*\bkamp", re.I)
+
 SKIP_TITLE = re.compile(
     r"\b(vip|parkering|parking|gavekort|gift ?card|upgrade|oppgradering|hospitality|"
     r"pakke|package|garderobe|meet ?& ?greet|fast ?lane|camping|bussbillett|shuttle)\b", re.I)
@@ -443,8 +446,20 @@ def _first(x):
 
 def ld_event(o, src, page_url, meta=None):
     name = strip_html(o.get("name"), 160)
-    if not name or SKIP_TITLE.search(name):
+    if not name or SKIP_TITLE.search(name) or SPORT.search(name):
         return []
+    flag = None
+    m = re.match(r"^\s*(FÅ BILL(?:ETTER)?(?: IGJEN)?|UTSOLGT|NYTT|EKSTRAFORESTILLING)\s*[!:.\-–]*\s*", name, re.I)
+    if m:
+        flag = m.group(1).upper()
+        name = name[m.end():] or name
+    # «Tittel — Kulturhuset i Bergen» → «Tittel»
+    parts = re.split(r"\s+[—–|-]\s+", name)
+    if len(parts) > 1:
+        tail = norm(parts[-1])
+        if tail and (tail in norm(src.get("name")) or tail in norm(src.get("venue")) or norm(src.get("venue") or "x") in tail
+                     or "kulturhus" in tail or "billett" in tail):
+            name = " – ".join(parts[:-1])
     if str(o.get("eventStatus", "")).endswith(("EventCancelled", "EventPostponed")):
         return []
     loc = _first(o.get("location")) or {}
@@ -476,6 +491,10 @@ def ld_event(o, src, page_url, meta=None):
             status = "ukjent"
     if "PreOrder" in avail or "PreSale" in avail:
         status = "ukjent"
+    if flag and flag.startswith("FÅ"):
+        status = "faa_igjen"
+    elif flag == "UTSOLGT":
+        status = "utsolgt"
     price = None
     p = offers.get("lowPrice") or offers.get("price")
     try:
@@ -494,7 +513,14 @@ def ld_event(o, src, page_url, meta=None):
     url = urllib.parse.urljoin(page_url, url) if url else page_url
     t = o.get("@type")
     t = " ".join(t) if isinstance(t, list) else str(t)
-    kind = {"MusicEvent": "konsert", "TheaterEvent": "teater", "ComedyEvent": "standup",
+    if "ScreeningEvent" in t or src.get("kind") == "kino":
+        wp = _first(o.get("workPresented"))
+        if isinstance(wp, dict) and wp.get("name"):
+            name = strip_html(wp["name"], 160)
+            img = img or (_first(wp.get("image")) if isinstance(_first(wp.get("image")), str) else None)
+        name = re.sub(r"\s*[\(\[–-]\s*(2D|3D|IMAX|ATMOS|norsk tale|engelsk tale|org\.? ?versjon|ov)\s*[\)\]]?\s*$", "", name, flags=re.I)
+        t = "ScreeningEvent"
+    kind = {"ScreeningEvent": "kino", "MusicEvent": "konsert", "TheaterEvent": "teater", "ComedyEvent": "standup",
             "ChildrensEvent": "familie", "Festival": "festival", "DanceEvent": "teater"}.get(
         t.split()[0], None) or guess_kind(name, o.get("description"), src.get("kind"),
                                           default=src.get("kind") or "annet")
@@ -606,7 +632,7 @@ def fetch_ical(src, ctx):
             return parse_dt(iso)
         sd, st = ics_dt(f.get("DTSTART"))
         ed, _ = ics_dt(f.get("DTEND"))
-        if not sd or not f.get("SUMMARY"):
+        if not sd or not f.get("SUMMARY") or SPORT.search(f["SUMMARY"]) or SKIP_TITLE.search(f["SUMMARY"]):
             continue
         out.append({
             "title": strip_html(f["SUMMARY"], 160), "kind": guess_kind(f.get("CATEGORIES"), f["SUMMARY"], default=src.get("kind") or "annet"),
@@ -623,6 +649,34 @@ FETCHERS = {"ticketmaster": fetch_ticketmaster, "jsonld": fetch_jsonld, "tribe":
 
 
 # ---------------------------------------------------------------- sammenslåing
+
+def group_screenings(src, items):
+    """Kino: én oppføring per film og kino. Teater o.l. med 3+ datoer: én oppføring for hele
+    spilleperioden. Første og siste dato blir start/end."""
+    groups, rest = {}, []
+    for it in items:
+        k = norm(it["title"]) + "|" + norm(it.get("venue") or it.get("city"))
+        groups.setdefault(k, []).append(it)
+    for k, xs in groups.items():
+        kino = xs[0].get("kind") == "kino"
+        if not kino and (len(xs) < 3 or xs[0].get("kind") == "festival"):
+            rest.extend(xs)
+            continue
+        xs.sort(key=lambda x: (x["start"], x.get("time") or ""))
+        f = dict(xs[0])
+        last = max((x.get("end") or x["start"]) for x in xs)
+        f["end"] = last if last != f["start"] else None
+        f["time"] = xs[0].get("time") if len(xs) == 1 else None
+        n = len(xs)
+        days = len({x["start"] for x in xs})
+        word = ("visning", "visninger") if kino else ("forestilling", "forestillinger")
+        f["desc"] = f.get("desc") or (f"{n} {word[n > 1]}" + (f" over {days} dager" if days > 1 else ""))
+        f["screenings"] = n
+        f["status"] = "i_salg" if any(x.get("status") in ("i_salg", "faa_igjen") for x in xs) else xs[0].get("status")
+        f["extId"] = f"{src['id']}:{'kino' if kino else 'run'}:{k}"
+        rest.append(f)
+    return rest
+
 
 def dedupe_key(e):
     return norm(e["title"])[:40] + "|" + e["start"] + "|" + norm(e.get("city"))
@@ -679,6 +733,8 @@ def merge(existing, fetched_by_source, meta, today, report):
                 if f.get("status") and f["status"] != "ukjent":
                     hit["status"] = f["status"]
                 if not manual:
+                    if f.get("screenings"):
+                        hit["end"], hit["desc"], hit["screenings"] = f.get("end"), f.get("desc"), f.get("screenings")
                     for k in ("salesStart", "presaleStart", "price", "time", "image"):
                         if f.get(k):
                             hit[k] = f[k]
@@ -697,7 +753,7 @@ def merge(existing, fetched_by_source, meta, today, report):
                 "desc": f.get("desc") or "", "bookUrl": f.get("bookUrl"), "status": f.get("status") or "ukjent",
                 "salesStart": f.get("salesStart"), "presaleStart": f.get("presaleStart"), "spotifyUrl": None,
                 "infoUrl": f.get("infoUrl"), "top": None, "why": None, "price": f.get("price"),
-                "runOpen": False, "isNew": False, "venueKey": slug(f.get("venue"), 24),
+                "runOpen": False, "isNew": False, "screenings": f.get("screenings"), "venueKey": slug(f.get("venue"), 24),
                 "lat": round(f["lat"], 5), "lng": round(f["lng"], 5), "image": f.get("image"),
                 "origin": "auto", "sources": [sid], "extIds": [ext],
                 "firstSeen": meta["sourceBaseline"].get(sid, tstr) if first_run else tstr,
@@ -801,6 +857,7 @@ def main():
                     it["lat"], it["lng"] = c
             it.pop("address", None)
             good.append(it)
+        good = group_screenings(src, good)
         # dupliser innen samme kilde
         uniq = {}
         for it in good:

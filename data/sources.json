@@ -27,7 +27,9 @@
   "follow": "/program/.+",
   "city": "Molde",
   "kind": "konsert",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404 utenom sesong"
  },
  {
   "id": "aukrakulturhus",
@@ -39,7 +41,9 @@
   "city": "Aukra",
   "lat": 62.785,
   "lng": 6.92,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: forsiden har bare artikler, ikke arrangementsdata"
  },
  {
   "id": "aukra-tribe",
@@ -50,7 +54,9 @@
   "city": "Aukra",
   "lat": 62.785,
   "lng": 6.92,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ikke WordPress-kalender"
  },
  {
   "id": "moldepuls",
@@ -59,7 +65,9 @@
   "url": "https://www.moldepuls.com/",
   "follow": "/(event|arrangement|events)/.+",
   "city": "Molde",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: siden bygges med JavaScript, ingen data i HTML"
  },
  {
   "id": "raumarock",
@@ -68,7 +76,9 @@
   "url": "https://raumarock.no/",
   "city": "Åndalsnes",
   "kind": "festival",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen arrangementsdata i HTML"
  },
  {
   "id": "bjornson",
@@ -77,14 +87,16 @@
   "url": "https://bjornsonfestivalen.no/program",
   "follow": "/program/.+",
   "city": "Molde",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404"
  },
  {
   "id": "operakristiansund",
   "name": "Operaen i Kristiansund",
   "type": "jsonld",
   "url": "https://www.oik.no/program",
-  "follow": "/program/.+",
+  "follow": "^/tixevents/\\d+",
   "city": "Kristiansund",
   "maxFollow": 40
  },
@@ -100,12 +112,14 @@
  },
  {
   "id": "kristiansund-kulturhus",
-  "name": "Festiviteten Kristiansund",
+  "name": "Festiviteten Haugesund",
   "type": "jsonld",
   "url": "https://www.festiviteten.no/program",
   "follow": "/(program|arrangement|event)/.+",
-  "city": "Kristiansund",
-  "maxFollow": 40
+  "city": "Haugesund",
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: feil sted (festiviteten.no er Haugesund) og ingen JSON-LD"
  },
  {
   "id": "olavshallen",
@@ -117,7 +131,9 @@
   "city": "Trondheim",
   "lat": 63.4339,
   "lng": 10.4019,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen arrangementsdata i HTML (dekkes av Ticketmaster)"
  },
  {
   "id": "byscenen",
@@ -129,7 +145,9 @@
   "city": "Trondheim",
   "lat": 63.4336,
   "lng": 10.3988,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: robots.txt tillater ikke automatisk henting"
  },
  {
   "id": "trondelagteater",
@@ -142,7 +160,9 @@
   "lat": 63.4293,
   "lng": 10.3921,
   "kind": "teater",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD på forestillingssidene"
  },
  {
   "id": "samfundet",
@@ -163,7 +183,9 @@
   "follow": "/program/.+",
   "venue": "Rockheim",
   "city": "Trondheim",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404"
  },
  {
   "id": "verkstedhallen",
@@ -173,7 +195,9 @@
   "follow": "/(program|event|arrangement)/.+",
   "venue": "Verkstedhallen",
   "city": "Trondheim",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen arrangementsdata i HTML"
  },
  {
   "id": "rockefeller",
@@ -182,7 +206,9 @@
   "url": "https://rockefeller.no/",
   "follow": "/(event|arrangement|konsert)/.+",
   "city": "Oslo",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: siden bygges med JavaScript (dekkes av Ticketmaster)"
  },
  {
   "id": "operaen",
@@ -193,7 +219,9 @@
   "venue": "Operahuset",
   "city": "Oslo",
   "kind": "teater",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: blokkerer automatiske klienter (403)"
  },
  {
   "id": "nationaltheatret",
@@ -204,7 +232,9 @@
   "venue": "Nationaltheatret",
   "city": "Oslo",
   "kind": "teater",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD på forestillingssidene"
  },
  {
   "id": "oslokonserthus",
@@ -215,7 +245,9 @@
   "venue": "Oslo Konserthus",
   "city": "Oslo",
   "kind": "konsert",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: siden bygges med JavaScript"
  },
  {
   "id": "blaa",
@@ -225,7 +257,9 @@
   "follow": "/(program|event|arrangement)/.+",
   "venue": "Blå",
   "city": "Oslo",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404"
  },
  {
   "id": "parkteatret",
@@ -235,7 +269,9 @@
   "follow": "/(program|event|arrangement)/.+",
   "venue": "Parkteatret",
   "city": "Oslo",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen arrangementsdata i HTML"
  },
  {
   "id": "detnorsketeatret",
@@ -257,7 +293,9 @@
   "venue": "Oslo Nye Teater",
   "city": "Oslo",
   "kind": "teater",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD på forestillingssidene"
  },
  {
   "id": "cosmopolite",
@@ -267,7 +305,9 @@
   "follow": "/(program|event|arrangement)/.+",
   "venue": "Cosmopolite",
   "city": "Oslo",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD på arrangementssidene"
  },
  {
   "id": "kulturhusetoslo",
@@ -277,7 +317,9 @@
   "follow": "/(program|arrangement|event)/.+",
   "venue": "Kulturhuset",
   "city": "Oslo",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404"
  },
  {
   "id": "usf",
@@ -289,7 +331,9 @@
   "city": "Bergen",
   "lat": 60.397,
   "lng": 5.307,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: siden bygges med JavaScript"
  },
  {
   "id": "grieghallen",
@@ -301,7 +345,9 @@
   "city": "Bergen",
   "lat": 60.388,
   "lng": 5.329,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404 (dekkes av Ticketmaster)"
  },
  {
   "id": "dns",
@@ -314,7 +360,9 @@
   "lat": 60.391,
   "lng": 5.3195,
   "kind": "teater",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen arrangementsdata i HTML"
  },
  {
   "id": "harmonien",
@@ -327,7 +375,9 @@
   "lat": 60.388,
   "lng": 5.329,
   "kind": "konsert",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /konserter gir 404"
  },
  {
   "id": "kulturhusetbergen",
@@ -347,7 +397,9 @@
   "follow": "/(program|arrangement|event)/.+",
   "venue": "Østre",
   "city": "Bergen",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /program gir 404"
  },
  {
   "id": "olebull",
@@ -359,7 +411,9 @@
   "city": "Bergen",
   "lat": 60.3925,
   "lng": 5.322,
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: svarer ikke (tidsavbrudd)"
  },
  {
   "id": "hulen",
@@ -369,6 +423,106 @@
   "follow": "/(program|event|arrangement)/.+",
   "venue": "Hulen",
   "city": "Bergen",
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen arrangementsdata i HTML"
+ },
+ {
+  "id": "nfkino-molde",
+  "name": "Nordisk Film Kino",
+  "type": "jsonld",
+  "url": "https://www.nfkino.no/?city=molde",
+  "follow": "/(film|movie|program)/.+",
+  "venue": "Molde kino",
+  "city": "Molde",
+  "lat": 62.7377,
+  "lng": 7.1572,
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "nfkino-trondheim",
+  "name": "Nordisk Film Kino",
+  "type": "jsonld",
+  "url": "https://www.nfkino.no/?city=trondheim",
+  "follow": "/(film|movie|program)/.+",
+  "venue": "Nordisk Film Kino Trondheim",
+  "city": "Trondheim",
+  "lat": 63.431,
+  "lng": 10.394,
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "oslokino",
+  "name": "Oslo Kino",
+  "type": "jsonld",
+  "url": "https://www.oslokino.no/",
+  "follow": "/(film|filmer|movie|program)/.+",
+  "venue": "Oslo Kino",
+  "city": "Oslo",
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "bergenkino",
+  "name": "Bergen Kino",
+  "type": "jsonld",
+  "url": "https://www.bergenkino.no/",
+  "follow": "/(film|filmer|movie|program)/.+",
+  "venue": "Bergen Kino",
+  "city": "Bergen",
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "aukrakino",
+  "name": "Aukra kino",
+  "type": "jsonld",
+  "url": "https://aukrakulturhus.no/kinoprogram/",
+  "follow": "/(film|kino|arrangement)/.+",
+  "venue": "Aukra kino (Wickssalen)",
+  "city": "Aukra",
+  "lat": 62.785,
+  "lng": 6.92,
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "cinemateket-oslo",
+  "name": "Cinemateket i Oslo",
+  "type": "jsonld",
+  "url": "https://www.cinemateket.no/program",
+  "follow": "/(program|film|visning)/.+",
+  "venue": "Cinemateket",
+  "city": "Oslo",
+  "lat": 59.9133,
+  "lng": 10.7436,
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "cinemateket-trd",
+  "name": "Cinemateket i Trondheim",
+  "type": "jsonld",
+  "url": "https://cinemateket-trondheim.no/program",
+  "follow": "/(program|film|visning)/.+",
+  "venue": "Cinemateket i Trondheim",
+  "city": "Trondheim",
+  "kind": "kino",
+  "maxFollow": 40
+ },
+ {
+  "id": "cinemateket-usf",
+  "name": "Cinemateket USF",
+  "type": "jsonld",
+  "url": "https://www.usf.no/cinemateket",
+  "follow": "/(cinemateket|film|program)/.+",
+  "venue": "Cinemateket USF",
+  "city": "Bergen",
+  "lat": 60.397,
+  "lng": 5.307,
+  "kind": "kino",
   "maxFollow": 40
  }
 ]
