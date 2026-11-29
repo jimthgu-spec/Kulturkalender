@@ -175,6 +175,7 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
       <button type="button" class="chip" data-kind="teater" aria-pressed="false">Teater</button>
       <button type="button" class="chip" data-kind="festival" aria-pressed="false">Festival</button>
       <button type="button" class="chip" data-kind="standup" aria-pressed="false">Standup</button>
+      <button type="button" class="chip" data-kind="kino" aria-pressed="false">Kino</button>
       <input type="search" class="search" id="q" placeholder="Søk artist eller scene" aria-label="Søk i arrangementer">
     </div>
   </div>
@@ -319,7 +320,8 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   function cinemaCard(c) {
     const n = el('article', 'ev' + (io ? ' reveal' : '')); n.style.setProperty('--kind', kindColor('kino'));
     const m = media(c.id, '🎬', c.image, c.title);
-    const badges = el('div', 'badges'); badges.append(el('span', 'pill', 'Program hver dag')); m.append(badges);
+    const w7 = next(7), films = DATA.events.filter((e) => e.kind === 'kino' && overlaps(e, w7) && km(e, c) < 15).length;
+    const badges = el('div', 'badges'); badges.append(el('span', 'pill', films ? films + ' filmer denne uka' : 'Program hver dag')); m.append(badges);
     n.append(m);
     const body = el('div', 'body');
     body.append(el('div', 'eyebrow', 'Kino · ' + c.city));
@@ -332,7 +334,8 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   }
 
   // ---------- utvalg ----------
-  const kindOk = (e) => !st.kind || e.kind === st.kind || (st.kind === 'konsert' && (e.kind === 'familie' || e.kind === 'annet'));
+  // Filmer vises under «Kino» (under «Alt» vises kinoene som egne kort i stedet, så filmene ikke drukner resten).
+  const kindOk = (e) => !st.kind ? e.kind !== 'kino' : e.kind === st.kind || (st.kind === 'konsert' && (e.kind === 'familie' || e.kind === 'annet'));
   const qOk = (e) => { const q = st.q.trim().toLowerCase(); return !q || [e.title, e.venue, e.city, e.desc].join(' ').toLowerCase().includes(q); };
   const nearMe = (x) => st.me && km(st.me, x) <= RADIUS;
   // Stedene en fane viser: valgt by, eller «nær deg» + storbyene.
@@ -346,8 +349,8 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   const inScope = (x) => st.city === 'near' || st.city === 'other' ? nearMe(x) : x.region === st.city;
   const tabItems = (tab) => {
     const w12 = next(366);
-    if (tab === 'nye') return DATA.events.filter((e) => e.isNew && span(e)[1] >= today());
-    return DATA.events.filter((e) => overlaps(e, w12) && (BOOKABLE.has(e.status) || (e.salesStart && parse(e.salesStart) > today())));
+    if (tab === 'nye') return DATA.events.filter((e) => e.isNew && span(e)[1] >= today() && (e.kind !== 'kino' || st.kind === 'kino'));
+    return DATA.events.filter((e) => e.kind !== 'kino' && overlaps(e, w12) && (BOOKABLE.has(e.status) || (e.salesStart && parse(e.salesStart) > today())));
   };
   const visibleIn = (tab) => { const as = areas(); return tabItems(tab).filter((e) => as.some((a) => a.test(e))); };
   const byDate = (a, b) => span(a)[0] - span(b)[0] || String(a.time || '').localeCompare(String(b.time || ''));
@@ -366,7 +369,7 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
     events.forEach((e) => { if (span(e)[0] < w[0]) running.push(e); else { if (!days.has(e.start)) days.set(e.start, []); days.get(e.start).push(e); } });
     if (running.length) out.push(group('Går nå', 'flere datoer', running.map((e) => card(e, opt))));
     [...days.keys()].sort().forEach((k) => { const d = parse(k); out.push(group(fmt(d), WD[d.getDay()], days.get(k).map((e) => card(e, opt)))); });
-    const cinemas = (!st.kind && !st.q) ? DATA.cinemas.filter(inScope) : [];
+    const cinemas = ((!st.kind || st.kind === 'kino') && !st.q) ? DATA.cinemas.filter(inScope) : [];
     if (!events.length) {
       const later = DATA.events.filter((e) => span(e)[1] >= today() && inScope(e) && kindOk(e) && qOk(e)).sort(byDate).slice(0, 6);
       const here = opt.dist ? 'innen ' + RADIUS + ' km fra ' + (st.place || 'deg') : 'i ' + st.city;
