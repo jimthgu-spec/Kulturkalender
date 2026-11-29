@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 /* Layout: kart øverst (fast høyde), filterlinje som klistrer seg, liste under. Én kolonne på mobil, kart ved siden av liste på brede skjermer. */
 :root {
@@ -156,7 +156,7 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 (() => {
   const DAY = 86400000;
@@ -193,6 +193,13 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   let DATA = { events: [], cinemas: [] };
 
   // ---------- kart ----------
+  // Hvis kartbiblioteket ikke laster, skal lista likevel virke.
+  const HAS_MAP = typeof window.L !== 'undefined';
+  if (!HAS_MAP) {
+    document.getElementById('map').replaceChildren(el('div', 'empty', 'Kartet kunne ikke lastes. Lista under virker som vanlig.'));
+    document.getElementById('map').style.height = 'auto'; document.getElementById('map').style.minHeight = '0';
+    window.L = new Proxy(function () {}, { get: () => window.L, apply: () => window.L });
+  }
   const map = L.map('map', { zoomControl: true, attributionControl: true }).setView([62.2, 8.5], 5);
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', {
