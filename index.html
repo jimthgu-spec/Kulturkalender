@@ -47,6 +47,7 @@ html, body { overflow-x: hidden; }
 #map { height: 42vh; min-height: 260px; max-height: 520px; width: 100%; }
 @media (min-width: 980px) { #map { height: calc(100vh - 140px); max-height: none; } }
 .leaflet-container { font-family: var(--text); background: var(--bg); }
+@media (prefers-color-scheme: dark) { .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9); } }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--fg); }
 .leaflet-popup-content { margin: 12px 14px; font-size: 13px; line-height: 1.4; max-height: 260px; overflow: auto; }
 .pop h3 { margin: 0 0 6px; font-size: 14px; }
@@ -152,7 +153,7 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   </div>
 
   <footer>
-    <p>Oppdateres automatisk to ganger i uka. Billettstatus kan ha endret seg siden siste oppdatering – sjekk alltid bestillingssiden. Kino viser lenke til dagens program, siden visningene endrer seg hver dag. Teaterstykker uten kjent sluttdato vises i opptil seks uker etter premieren. Posisjonen din brukes bare i nettleseren for å finne arrangementer i nærheten, og lagres ikke hos oss. Stedsøk: © OpenStreetMap / Nominatim. Kart: © OpenStreetMap-bidragsytere, © CARTO.</p>
+    <p>Oppdateres automatisk to ganger i uka. Billettstatus kan ha endret seg siden siste oppdatering – sjekk alltid bestillingssiden. Kino viser lenke til dagens program, siden visningene endrer seg hver dag. Teaterstykker uten kjent sluttdato vises i opptil seks uker etter premieren. Posisjonen din brukes bare i nettleseren for å finne arrangementer i nærheten, og lagres ikke hos oss. Stedsøk: © OpenStreetMap / Nominatim. Kart: © OpenStreetMap-bidragsytere.</p>
   </footer>
 </div>
 
@@ -201,9 +202,9 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
     window.L = new Proxy(function () {}, { get: () => window.L, apply: () => window.L });
   }
   const map = L.map('map', { zoomControl: true, attributionControl: true }).setView([62.2, 8.5], 5);
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap, © CARTO'
+  // OpenStreetMap-fliser krever ingen nøkkel. (CARTO krever nå API-nøkkel.)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsytere'
   }).addTo(map);
   const layer = L.layerGroup().addTo(map);
   let meMarker = null, meCircle = null;
