@@ -438,7 +438,9 @@
   "lat": 62.7377,
   "lng": 7.1572,
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: siden bygges med JavaScript, ingen data i HTML"
  },
  {
   "id": "nfkino-trondheim",
@@ -451,13 +453,15 @@
   "lat": 63.431,
   "lng": 10.394,
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: siden bygges med JavaScript, ingen data i HTML"
  },
  {
   "id": "oslokino",
   "name": "Oslo Kino",
   "type": "jsonld",
-  "url": "https://www.oslokino.no/",
+  "url": "https://oslokino.no/",
   "follow": "/(film|filmer|movie|program)/.+",
   "venue": "Oslo Kino",
   "city": "Oslo",
@@ -469,7 +473,7 @@
   "name": "Bergen Kino",
   "type": "jsonld",
   "url": "https://www.bergenkino.no/",
-  "follow": "/(film|filmer|movie|program)/.+",
+  "follow": "^/f/[^/]+/\\d+",
   "venue": "Bergen Kino",
   "city": "Bergen",
   "kind": "kino",
@@ -486,14 +490,16 @@
   "lat": 62.785,
   "lng": 6.92,
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: programmet lastes med JavaScript"
  },
  {
   "id": "cinemateket-oslo",
   "name": "Cinemateket i Oslo",
   "type": "jsonld",
   "url": "https://www.cinemateket.no/program",
-  "follow": "/(program|film|visning)/.+",
+  "follow": "^/filmer/[^/]+$",
   "venue": "Cinemateket",
   "city": "Oslo",
   "lat": 59.9133,
@@ -510,7 +516,9 @@
   "venue": "Cinemateket i Trondheim",
   "city": "Trondheim",
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: blokkerer automatiske klienter (403)"
  },
  {
   "id": "cinemateket-usf",
@@ -523,6 +531,8 @@
   "lat": 60.397,
   "lng": 5.307,
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: /cinemateket gir 404"
  }
 ]

@@ -91,6 +91,10 @@ def robots_ok(url):
 def _raw_get(url, check_robots=True, headers=None, timeout=25):
     if check_robots and not robots_ok(url):
         raise PermissionError("robots.txt tillater ikke " + url)
+    p = urllib.parse.urlsplit(url)
+    url = urllib.parse.urlunsplit((p.scheme, p.netloc.encode("idna").decode() if not p.netloc.isascii() else p.netloc,
+                                   urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;=~"),
+                                   urllib.parse.quote(p.query, safe="/%:@!$&'()*+,;=~?"), ""))
     h = _host(url)
     wait = 1.0 - (time.time() - _last_hit.get(h, 0))
     if wait > 0:
