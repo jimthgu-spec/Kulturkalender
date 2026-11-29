@@ -35,7 +35,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python scripts/fetch_events.py
           else
-            python scripts/fetch_events.py --dry-run
+            python scripts/_debug.py https://www.bergenkino.no/ https://www.bergenkino.no/f/dune-part-three/2934 https://www.bergenkino.no/showtime/3069820 https://www.cinemateket.no/filmer/the-shining https://www.nfkino.no/?city=molde https://www.trondelag-teater.no/forestillinger/peer-gynt https://www.nationaltheatret.no/forestillinger/little-women https://www.olavshallen.no/program https://www.usf.no/program https://rockefeller.no/ || true
           fi
       - name: Lagre endringer
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
