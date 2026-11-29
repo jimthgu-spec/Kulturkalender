@@ -7,6 +7,53 @@
   "maxFollow": 40
  },
  {
+  "id": "trondelagteater-kal",
+  "name": "Trøndelag Teater",
+  "type": "embedded",
+  "url": [
+   "https://www.trondelag-teater.no/forestillinger",
+   "https://www.trondelag-teater.no/forestillinger/peer-gynt"
+  ],
+  "venue": "Trøndelag Teater",
+  "city": "Trondheim",
+  "lat": 63.4293,
+  "lng": 10.3921,
+  "kind": "teater"
+ },
+ {
+  "id": "usf-kal",
+  "name": "USF Verftet",
+  "type": "embedded",
+  "url": "https://www.usf.no/program",
+  "venue": "USF Verftet",
+  "city": "Bergen",
+  "lat": 60.397,
+  "lng": 5.307,
+  "kind": "konsert"
+ },
+ {
+  "id": "rockefeller-kal",
+  "name": "Rockefeller / John Dee / Sentrum Scene",
+  "type": "embedded",
+  "url": "https://rockefeller.no/",
+  "venue": "Rockefeller",
+  "city": "Oslo",
+  "lat": 59.9161,
+  "lng": 10.7507,
+  "kind": "konsert"
+ },
+ {
+  "id": "bergenkino-kal",
+  "name": "Bergen Kino",
+  "type": "embedded",
+  "url": "https://www.bergenkino.no/",
+  "venue": "Bergen Kino",
+  "city": "Bergen",
+  "lat": 60.3913,
+  "lng": 5.3221,
+  "kind": "kino"
+ },
+ {
   "id": "teatretvart",
   "name": "Teatret Vårt",
   "type": "jsonld",

@@ -649,7 +649,123 @@ def fetch_ical(src, ctx):
     return out
 
 
-FETCHERS = {"ticketmaster": fetch_ticketmaster, "jsonld": fetch_jsonld, "tribe": fetch_tribe, "ical": fetch_ical}
+# ---------------------------------------------------------------- innebygd JSON (Next.js o.l.)
+
+TITLE_KEYS = ("name", "title", "eventName", "event_name", "movieTitle", "headline", "productionName")
+TIME_KEYS = ("startDate", "start_date", "startTime", "start_time", "startsAt", "starts_at", "start", "time",
+             "showtime", "showTime", "dateTime", "datetime", "eventDate", "event_date", "date", "showStart")
+URL_KEYS = ("url", "event_url", "eventUrl", "ticketUrl", "ticket_url", "ticket_link", "product_url", "link", "purchaseUrl")
+IMG_KEYS = ("image", "imageUrl", "image_url", "poster", "posterUrl", "cover", "thumbnail", "featuredImage")
+PLACE_KEYS = ("place", "venue", "hall", "stage", "location", "scene", "venueName", "auditorium")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+
+
+def _str(v):
+    if isinstance(v, str):
+        return v.strip()
+    if isinstance(v, dict):
+        for k in ("name", "title", "label", "rendered", "url", "src"):
+            if isinstance(v.get(k), str):
+                return v[k].strip()
+    return None
+
+
+def _pick(d, keys, test=None):
+    for k in keys:
+        v = _str(d.get(k))
+        if v and (test is None or test(v)):
+            return v
+    return None
+
+
+def embedded_json(text):
+    out = []
+    for m in re.finditer(r'<script[^>]+type="application/json"[^>]*>(.*?)</script>', text, re.S):
+        try:
+            out.append(json.loads(html.unescape(m.group(1)) if m.group(1).lstrip().startswith("{&") else m.group(1)))
+        except ValueError:
+            pass
+    for m in re.finditer(r'JSON\.parse\(decodeURIComponent\("([^"]+)"\)\)', text):
+        try:
+            out.append(json.loads(urllib.parse.unquote(m.group(1))))
+        except ValueError:
+            pass
+    return out
+
+
+def walk_events(o, inherited=None, depth=0):
+    """Finn ordbøker som ser ut som arrangementer (har tittel og dato)."""
+    if depth > 40:
+        return
+    if isinstance(o, list):
+        for x in o:
+            yield from walk_events(x, inherited, depth + 1)
+        return
+    if not isinstance(o, dict):
+        return
+    title = _pick(o, TITLE_KEYS)
+    when = _pick(o, TIME_KEYS, lambda v: bool(DATE_RE.match(v)))
+    if when and (title or inherited):
+        yield o, (title or inherited.get("title")), when, inherited
+    ctx = inherited
+    if title and not when:
+        ctx = {"title": title, "url": _pick(o, URL_KEYS), "image": _pick(o, IMG_KEYS, lambda v: v.startswith("http")),
+               "obj": o}
+    for k, v in o.items():
+        if isinstance(v, (dict, list)) and k not in ("_links", "seo", "yoast_head_json", "menu", "menuHeader", "footer"):
+            yield from walk_events(v, ctx, depth + 1)
+
+
+def fetch_embedded(src, ctx):
+    urls = src["url"] if isinstance(src["url"], list) else [src["url"]]
+    out, seen = [], set()
+    debug = os.environ.get("KK_DEBUG")
+    for u in urls:
+        text = get_text(u)
+        blobs = embedded_json(text)
+        n = 0
+        for blob in blobs:
+            for o, title, when, inh in walk_events(blob):
+                n += 1
+                if debug and n <= 4:
+                    log("   rå:", json.dumps({k: (v if not isinstance(v, (dict, list)) else type(v).__name__) for k, v in o.items()},
+                                           ensure_ascii=False)[:600], "| arvet:", (inh or {}).get("title"))
+                sd, st = parse_dt(when)
+                end = _pick(o, ("endDate", "end_date", "endTime", "end", "endsAt"), lambda v: bool(DATE_RE.match(v)))
+                ed, _ = parse_dt(end)
+                title = strip_html(title, 160)
+                if not sd or not title or SKIP_TITLE.search(title) or SPORT.search(title):
+                    continue
+                url = _pick(o, URL_KEYS) or (inh or {}).get("url")
+                if url and not url.startswith("http"):
+                    url = urllib.parse.urljoin(u, url if "/" in url else src.get("urlPrefix", "") + url)
+                place = _pick(o, PLACE_KEYS)
+                img = _pick(o, IMG_KEYS, lambda v: v.startswith("http")) or (inh or {}).get("image")
+                stat = json.dumps(o.get("status") or o.get("availability") or o.get("soldOut") or "", ensure_ascii=False).lower()
+                status = ("utsolgt" if "utsolgt" in stat or "sold" in stat or stat == "true" else
+                          "faa_igjen" if "få" in stat or "few" in stat or "limited" in stat else
+                          "i_salg" if url else "ukjent")
+                key = (norm(title), sd, st)
+                if key in seen:
+                    continue
+                seen.add(key)
+                venue = src.get("venue") or ""
+                if place and src.get("venue") and norm(place) not in norm(venue):
+                    venue = f"{src['venue']}, {place}"
+                out.append({
+                    "title": title, "kind": guess_kind(src.get("kind"), title, default=src.get("kind") or "annet")
+                    if src.get("kind") != "kino" else "kino",
+                    "venue": venue, "city": src.get("city", ""), "start": sd, "end": ed if ed and ed > sd else None,
+                    "time": st, "desc": strip_html(_pick(o, ("description", "excerpt", "lead", "ingress", "intro")) or ""),
+                    "bookUrl": url or u, "infoUrl": url or u, "status": status, "salesStart": None, "price": None,
+                    "lat": src.get("lat"), "lng": src.get("lng"), "image": img, "address": None,
+                    "extId": f"{src['id']}:{norm(title)[:40]}:{sd}:{st}",
+                })
+        log(f"  {len(blobs)} JSON-blokker, {n} arrangementslignende objekter")
+    return out
+
+
+FETCHERS = {"embedded": fetch_embedded, "ticketmaster": fetch_ticketmaster, "jsonld": fetch_jsonld, "tribe": fetch_tribe, "ical": fetch_ical}
 
 
 # ---------------------------------------------------------------- sammenslåing
