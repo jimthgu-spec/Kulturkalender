@@ -337,7 +337,7 @@
    "venueKey": "bjornsonhuset",
    "lat": 62.738,
    "lng": 7.153,
-   "image": null,
+   "image": "https://www.konserterinorge.no/images/artister/synne-vo/synne-vo-pressefoto.jpg",
    "wiki": "no:Synne Vo"
   },
   {
@@ -390,7 +390,7 @@
    "venueKey": "aukra",
    "lat": 62.785,
    "lng": 6.92,
-   "image": null
+   "image": "https://dx-cw-static-files.imgix.net/419/all-4-love---konsert-med-gossen-gospel-voices-sondag-14--februar-kl--19-00.png?w=1200&auto=compress"
   },
   {
    "id": "mj-neset-cabaret",
@@ -416,7 +416,7 @@
    "venueKey": "bjornsonhuset",
    "lat": 62.738,
    "lng": 7.153,
-   "image": null,
+   "image": "https://www.moldejazz.no/uploads/images/ARTISTER-2027/_1200x630_crop_center-center_82_none/mariusneset_38727Photo-by-Helge-Hansen-web.jpg?mtime=1793613341",
    "wiki": "Marius Neset",
    "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
@@ -444,7 +444,7 @@
    "venueKey": "plassen",
    "lat": 62.7372,
    "lng": 7.159,
-   "image": null,
+   "image": "https://www.moldejazz.no/uploads/images/ARTISTER-2027/_1200x630_crop_center-center_82_none/press-6-web.jpg?mtime=1793708635",
    "wiki": "Domi and JD Beck",
    "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
@@ -472,7 +472,7 @@
    "venueKey": "romsdalsmuseet",
    "lat": 62.7406,
    "lng": 7.1484,
-   "image": null,
+   "image": "https://www.moldejazz.no/uploads/images/ARTISTER-2027/_1200x630_crop_center-center_82_none/BJ%C3%98RN-OG-ZIMMER.jpg?mtime=1793791634",
    "wiki": "Bjørn Eidsvåg",
    "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
@@ -500,7 +500,7 @@
    "venueKey": "alexandraparken",
    "lat": 62.7376,
    "lng": 7.1545,
-   "image": null,
+   "image": "https://www.moldejazz.no/uploads/images/ARTISTER-2027/_1200x630_crop_center-center_82_none/98a006a3-c01a-4b7b-ab27-beb1d1e64815.jpeg?mtime=1793789442",
    "wiki": "Fatoumata Diawara",
    "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
@@ -528,7 +528,7 @@
    "venueKey": "domkirke",
    "lat": 62.7366,
    "lng": 7.16,
-   "image": null,
+   "image": "https://www.moldejazz.no/uploads/images/ARTISTER-2027/_1200x630_crop_center-center_82_none/mariusneset_38727Photo-by-Helge-Hansen-web.jpg?mtime=1793613341",
    "wiki": "Marius Neset",
    "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
@@ -556,7 +556,7 @@
    "venueKey": "raumarock",
    "lat": 62.5655,
    "lng": 7.684,
-   "image": null,
+   "image": "https://www.raumarock.no/images/_1024x650_crop_center-center_none/Staende_farger_JarliJordan-Large.jpeg",
    "wiki": "no:RaumaRock"
   },
   {
@@ -687,7 +687,7 @@
    "venueKey": "olavshallen",
    "lat": 63.4339,
    "lng": 10.4019,
-   "image": null,
+   "image": "https://www.eventim.no/obj/media/NO-eventim/teaser/evo/artwork/2025/DDE_jul_1240x480.jpg",
    "wiki": "no:DDE (band)"
   },
   {
@@ -714,7 +714,7 @@
    "venueKey": "tt",
    "lat": 63.4293,
    "lng": 10.3921,
-   "image": "https://www.trondelag-teater.no/app/uploads/2026/04/NYTT%C3%85RSKONSERT-forside2.jpg"
+   "image": "https://www.trondelag-teater.no/app/uploads/2026/04/NYTTA%CC%8ARSKONSERT-forside2.jpg"
   },
   {
    "id": "highasakite",
@@ -740,7 +740,7 @@
    "venueKey": "nidarosdomen",
    "lat": 63.4269,
    "lng": 10.3969,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/b17/1bab617a-e10b-4e8e-bbd7-24fa92831b17_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Highasakite"
   },
   {
@@ -819,7 +819,7 @@
    "venueKey": "byscenen",
    "lat": 63.4336,
    "lng": 10.3988,
-   "image": null,
+   "image": "https://cdn.prod.website-files.com/6392aea56d82904a30c51160/6a96c26c9de4c5aea8c442aa_Webflow%20528%20x%20250.jpg",
    "wiki": "Dagny (singer)"
   },
   {
@@ -872,7 +872,7 @@
    "venueKey": "tt",
    "lat": 63.4293,
    "lng": 10.3921,
-   "image": "https://www.trondelag-teater.no/app/uploads/2026/09/%C3%84NGLAG%C3%85RD-forside.jpg"
+   "image": "https://www.trondelag-teater.no/app/uploads/2026/09/A%CC%88NGLAGA%CC%8ARD-forside.jpg"
   },
   {
    "id": "book-of-mormon",
@@ -898,7 +898,7 @@
    "venueKey": "tspektrum",
    "lat": 63.4273,
    "lng": 10.3773,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/a12/b6ea8413-d6dd-480d-beab-afbfbbac0a12_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "The Book of Mormon (musical)"
   },
   {
@@ -925,7 +925,7 @@
    "venueKey": "byscenen",
    "lat": 63.4336,
    "lng": 10.3988,
-   "image": null,
+   "image": "https://cdn.prod.website-files.com/6392aea56d82904a30c51160/6a9fc06cf76b0fe7caeb6299_449%20x%20449.jpg",
    "wiki": "no:Synne Vo"
   },
   {
@@ -952,7 +952,7 @@
    "venueKey": "tspektrum",
    "lat": 63.4273,
    "lng": 10.3773,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/1f5/5ff59c71-62e0-434c-b546-30c8f289a1f5_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Star Wars (film)"
   },
   {
@@ -979,7 +979,7 @@
    "venueKey": "sluppen",
    "lat": 63.399,
    "lng": 10.4,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/d3c/ff1a2ca2-486e-4b09-b0ce-198fb864fd3c_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Lukas Graham"
   },
   {
@@ -1006,7 +1006,7 @@
    "venueKey": "ladesletta",
    "lat": 63.441,
    "lng": 10.443,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/8ff/143076fc-6019-4b5a-8124-062f7c7708ff_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Karpe"
   },
   {
@@ -1033,7 +1033,7 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/b68/77391add-9f8f-4448-85f9-2e561bb75b68_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Rod Stewart"
   },
   {
@@ -1060,7 +1060,7 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/78c/07626348-f909-4270-af8d-3c8ecbfd378c_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Westlife"
   },
   {
@@ -1087,7 +1087,7 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/b24/0712888f-2cc9-4dbe-b17a-3e3dd3582b24_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Toto (band)"
   },
   {
@@ -1114,7 +1114,7 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/0e9/4cd07e84-508e-43b7-89f8-dccd55dc00e9_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Åge Aleksandersen"
   },
   {
@@ -1141,7 +1141,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/da1/75ac8463-4078-458f-b237-784a6ed28da1_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Helene Bøksle"
   },
   {
@@ -1168,7 +1168,7 @@
    "venueKey": "sentrum",
    "lat": 59.915,
    "lng": 10.753,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/426/d1df9e09-e885-44ca-9684-253f7f2e2426_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Donkeyboy"
   },
   {
@@ -1195,7 +1195,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/438/f3219f86-a0d8-441c-835a-f60946f0f438_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "no:Delara"
   },
   {
@@ -1222,7 +1222,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/6d2/0b2f3b64-63b9-4d69-b4cf-7064b53746d2_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "no:Chris Holsten"
   },
   {
@@ -1249,7 +1249,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/3ca/bccfac5c-9901-40f1-846b-39dcb57b33ca_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Broiler (DJs)"
   },
   {
@@ -1276,7 +1276,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/148/a5138c1a-7cbb-4917-b35c-a7efe8247148_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Wenche Myhre"
   },
   {
@@ -1303,7 +1303,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/253/b53fa94f-d21a-4b07-8822-7e00b6142253_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Five Finger Death Punch"
   },
   {
@@ -1330,7 +1330,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/746/1541d4c3-9c17-400f-84f1-3017d9c9d746_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Teddy Swims"
   },
   {
@@ -1383,7 +1383,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/b8d/32e0c64b-b613-4889-87a9-f94eebb39b8d_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "James Blunt"
   },
   {
@@ -1410,7 +1410,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/a63/991a807a-a34d-47d3-9392-24030db15a63_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Brandi Carlile"
   },
   {
@@ -1437,7 +1437,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/d40/b4340e49-faa8-4b5e-af87-3e07c3d09d40_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Megadeth"
   },
   {
@@ -1464,7 +1464,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/6bd/c02199ad-8d22-4668-8973-f400d85826bd_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Rush (band)"
   },
   {
@@ -1491,7 +1491,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/8a4/18a3bf49-5eb0-4637-838f-aa6e7f3e18a4_1167561_TABLET_LANDSCAPE_16_9.jpg",
    "wiki": "Simple Minds"
   },
   {
@@ -1518,7 +1518,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/8f8/26cb202d-3153-48b8-a355-77f86c7b08f8_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "In Flames"
   },
   {
@@ -1545,7 +1545,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/414/eec4659a-b582-47b3-b4d6-a9dfa6324414_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Bryan Adams"
   },
   {
@@ -1572,7 +1572,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/385/df02aa0f-e870-4b9a-9729-9c5901fd2385_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Sombr"
   },
   {
@@ -1599,7 +1599,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/dce/c4ccda68-2d55-4b05-9d1a-31d7b69addce_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Weezer"
   },
   {
@@ -1652,7 +1652,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/ca7/33bc0a00-4387-4752-865a-14a6251ebca7_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "André Rieu"
   },
   {
@@ -1679,7 +1679,7 @@
    "venueKey": "tjuvholmen",
    "lat": 59.907,
    "lng": 10.72,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/40e/b03fb6e2-ceaa-482b-b9a9-7450f097f40e_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Take That"
   },
   {
@@ -1706,7 +1706,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/42d/9f11dd24-d1ea-493f-a286-f57136aaa42d_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Nickelback"
   },
   {
@@ -1733,7 +1733,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/84d/48d8005a-2613-4db9-8701-f70231c3384d_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Santana (band)"
   },
   {
@@ -1786,7 +1786,7 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/29e/b948e4a0-c4c6-4f53-92d6-a34ba087829e_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "KPop Demon Hunters"
   },
   {
@@ -1813,7 +1813,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/a92/c8c4f047-174e-4fe4-9964-d994e4467a92_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Till Lindemann"
   },
   {
@@ -1840,7 +1840,7 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/459/b256394b-49a0-44a8-bb9e-df0015883459_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "no:Hagle (artist)"
   },
   {
@@ -1867,7 +1867,7 @@
    "venueKey": "sentrum",
    "lat": 59.915,
    "lng": 10.753,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/cd1/ca1f3dd8-789d-4526-80b2-a6f7d7117cd1_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Bruce Dickinson"
   },
   {
@@ -1894,7 +1894,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/cc9/a52c615c-d2c9-4027-a944-189470958cc9_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Odd Nordstoga"
   },
   {
@@ -1921,7 +1921,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/41a/b114b0ec-2390-4dd2-b7c3-6111ec96c41a_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Vamp (band)"
   },
   {
@@ -1948,7 +1948,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/4a7/6641ccf1-ca5b-457e-aafe-99678a8334a7_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "no:Gundelach (artist)"
   },
   {
@@ -2001,7 +2001,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/7df/1c2c73fd-996e-43ed-b66c-e465c011f7df_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Dagny (singer)"
   },
   {
@@ -2028,7 +2028,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://www.bno.no/imager/images/Program/2026/Barbereren/288489/Barbereren_rosa-1500x1000-web_474ee0f3227019c8d81da4612454aea0.jpg",
    "wiki": "The Barber of Seville"
   },
   {
@@ -2055,7 +2055,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/e/4a9/ca293b62-6292-430c-84b1-f6e8376d44a9_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Lukas Graham"
   },
   {
@@ -2082,7 +2082,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/b68/77391add-9f8f-4448-85f9-2e561bb75b68_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Rod Stewart"
   },
   {
@@ -2109,7 +2109,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/b17/1bab617a-e10b-4e8e-bbd7-24fa92831b17_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Highasakite"
   },
   {
@@ -2136,7 +2136,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/40e/b03fb6e2-ceaa-482b-b9a9-7450f097f40e_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Take That"
   },
   {
@@ -2163,7 +2163,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/af9/ebaee9b8-fc78-44b8-8647-4004ca551af9_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "Karpe"
   },
   {
@@ -2190,7 +2190,7 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null,
+   "image": "https://s1.ticketm.net/dam/a/deb/e9b1d481-e264-4c47-9ef8-50143e2eddeb_RETINA_LANDSCAPE_16_9.jpg",
    "wiki": "no:Postgirobygget"
   },
   {
