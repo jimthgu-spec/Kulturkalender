@@ -282,9 +282,13 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   let meMarker = null, meCircle = null;
   const markers = new Map();
 
-  function popup(title, items) {
+  // Veibeskrivelse søker på stedsnavnet, så Google Maps finner den riktige adressen selv om pinnen er unøyaktig.
+  const directions = (q) => link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q), 'lnk', '🧭 Veibeskrivelse (Google Maps)');
+  function popup(title, items, q) {
     const box = el('div', 'pop'); box.append(el('h3', '', title));
-    const ul = el('ul'); items.forEach((i) => ul.append(i)); box.append(ul); return box;
+    const ul = el('ul'); items.forEach((i) => ul.append(i)); box.append(ul);
+    if (q) { const d = el('div'); d.style.marginTop = '8px'; d.append(directions(q)); box.append(d); }
+    return box;
   }
 
   function drawMap(events, cinemas) {
@@ -299,13 +303,13 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
         const b = safe(e.bookUrl); if (b) li.append(link(b, 'lnk', e.status === 'utsolgt' ? 'Venteliste' : 'Kjøp billett'));
         return li;
       });
-      const m = L.marker([e0.lat, e0.lng], { icon }).bindPopup(popup(e0.venue + ', ' + e0.city, items)).addTo(layer);
+      const m = L.marker([e0.lat, e0.lng], { icon }).bindPopup(popup(e0.venue + ', ' + e0.city, items, e0.venue.replace(/\s*\(.*?\)/g, '') + ', ' + e0.city)).addTo(layer);
       list.forEach((e) => markers.set(e.id, m));
     });
     cinemas.forEach((c) => {
       const icon = L.divIcon({ className: '', html: '<div class="pin" style="background:' + pinColor('kino') + '">🎬</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
       const li = el('li'); li.append(link(c.programUrl, 'lnk', 'Se dagens kinoprogram'));
-      const m = L.marker([c.lat, c.lng], { icon }).bindPopup(popup(c.title, [li])).addTo(layer);
+      const m = L.marker([c.lat, c.lng], { icon }).bindPopup(popup(c.title, [li], c.title.replace(/\s*\(.*?\)/g, '') + ', ' + c.city)).addTo(layer);
       markers.set(c.id, m);
     });
     const pts = [...events.map((e) => [e.lat, e.lng]), ...cinemas.map((c) => [c.lat, c.lng])];
