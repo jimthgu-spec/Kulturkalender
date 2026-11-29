@@ -669,7 +669,8 @@ def group_screenings(src, items):
         f["time"] = xs[0].get("time") if len(xs) == 1 else None
         n = len(xs)
         days = len({x["start"] for x in xs})
-        word = ("visning", "visninger") if kino else ("forestilling", "forestillinger")
+        word = (("visning", "visninger") if kino else ("forestilling", "forestillinger")
+                if xs[0].get("kind") in ("teater", "familie", "standup") else ("dato", "datoer"))
         f["desc"] = f.get("desc") or (f"{n} {word[n > 1]}" + (f" over {days} dager" if days > 1 else ""))
         f["screenings"] = n
         f["status"] = "i_salg" if any(x.get("status") in ("i_salg", "faa_igjen") for x in xs) else xs[0].get("status")
