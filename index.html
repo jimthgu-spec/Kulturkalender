@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kulturkart</title>
+<meta name="description" content="Konserter, teater, festivaler og kino i nærheten – Romsdal, Trondheim, Oslo og Bergen.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kulturkart">
+<meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Layout: kart øverst (fast høyde), filterlinje som klistrer seg, liste under. Én kolonne på mobil, kart ved siden av liste på brede skjermer. */
+:root {
+  --bg: #f6f4f1; --panel: #ffffff; --fg: #1d1f23; --muted: #646a73; --line: #e2ddd6;
+  --accent: #2f5d8a; --accent-fg: #ffffff; --ok: #2f7d4f; --warn: #a4660c; --bad: #b3362f;
+  --pin-konsert: #2f5d8a; --pin-teater: #8a3f6b; --pin-festival: #2f7d4f; --pin-standup: #a4660c; --pin-kino: #5b5f66;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 12px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #16181b; --panel: #1f2226; --fg: #eceae6; --muted: #9aa0a8; --line: #2e3238;
+  --accent: #7fb0e0; --accent-fg: #0f1a26; --ok: #6cc08f; --warn: #e0a54a; --bad: #ec7d74;
+  --pin-konsert: #7fb0e0; --pin-teater: #d68ab6; --pin-festival: #6cc08f; --pin-standup: #e0a54a; --pin-kino: #a7acb3;
+  color-scheme: dark;
+} }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; -webkit-text-size-adjust: 100%; }
+body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+a { color: inherit; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1280px; margin: 0 auto; }
+header.top { padding-block: 18px 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.9rem; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--muted); font-size: .82rem; }
+.lede { margin: 0 0 12px; color: var(--muted); line-height: 1.5; max-width: 62ch; }
+.lede b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+.layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.layout > * { min-width: 0; }
+html, body { overflow-x: hidden; }
+@media (min-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .mapbox { position: sticky; top: 12px; } }
+.mapbox { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+#map { height: 42vh; min-height: 260px; max-height: 520px; width: 100%; }
+@media (min-width: 980px) { #map { height: calc(100vh - 140px); max-height: none; } }
+.leaflet-container { font-family: var(--text); background: var(--bg); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--fg); }
+.leaflet-popup-content { margin: 12px 14px; font-size: 13px; line-height: 1.4; max-height: 260px; overflow: auto; }
+.pop h3 { margin: 0 0 6px; font-size: 14px; }
+.pop ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pop .d { color: var(--muted); font-size: 12px; }
+.pin { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 600; border: 2px solid var(--panel); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.me-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+.filters { position: sticky; top: 0; z-index: 500; background: var(--bg); padding-block: 10px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
+.row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.row::-webkit-scrollbar { display: none; }
+.chip { flex: none; font: inherit; font-size: .82rem; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip.near { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.chip.near[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.chip:focus-visible, .btn:focus-visible, .lnk:focus-visible, .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search { font: inherit; font-size: .85rem; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); width: 100%; }
+.status { font-size: .8rem; color: var(--muted); min-height: 1.2em; }
+
+.list { display: flex; flex-direction: column; gap: 18px; padding-block: 12px 40px; }
+.group h2 { font-family: var(--display); font-weight: 500; font-size: 1.05rem; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+.group h2 .wd { color: var(--muted); font-family: var(--text); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.cards { display: flex; flex-direction: column; gap: 8px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--kind, var(--line)); min-width: 0; }
+.card .t { font-weight: 600; font-size: .98rem; }
+.card .m { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.card p { margin: 0; font-size: .85rem; line-height: 1.45; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: .7rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tag.ok { color: var(--ok); border-color: var(--ok); } .tag.warn { color: var(--warn); border-color: var(--warn); } .tag.bad { color: var(--bad); border-color: var(--bad); }
+.tag.new { color: var(--fg); border-color: var(--fg); } .tag.dist { color: var(--accent); border-color: var(--accent); }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 2px; }
+.btn { text-decoration: none; font-size: .82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--fg); color: var(--bg); }
+.btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.lnk { font-size: .82rem; text-underline-offset: 3px; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; text-decoration: underline; font-family: inherit; }
+.empty { padding: 20px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); }
+.top5 { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.top5 .card { flex: 0 0 min(78vw, 250px); }
+.top5 .rank { font-family: var(--display); font-size: 1.3rem; color: var(--muted); line-height: 1; }
+footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block: 0 32px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Kulturkart</h1>
+    <span class="sub" id="updated">Laster …</span>
+  </header>
+  <p class="lede" id="lede">Konserter, teater, festivaler og kino i Romsdal, Trondheim, Oslo og Bergen.</p>
+
+  <div class="layout">
+    <div class="mapbox"><div id="map" role="region" aria-label="Kart over arrangementer"></div></div>
+
+    <main>
+      <div class="filters" role="group" aria-label="Filtre">
+        <div class="row" role="group" aria-label="Sted">
+          <button type="button" class="chip near" id="near" aria-pressed="false">📍 Nær meg</button>
+          <button type="button" class="chip" data-radius="15" aria-pressed="false" hidden>15 km</button>
+          <button type="button" class="chip" data-radius="50" aria-pressed="false" hidden>50 km</button>
+          <button type="button" class="chip" data-radius="150" aria-pressed="false" hidden>150 km</button>
+          <button type="button" class="chip" data-region="" aria-pressed="true">Alle steder</button>
+          <button type="button" class="chip" data-region="Romsdal" aria-pressed="false">Romsdal</button>
+          <button type="button" class="chip" data-region="Trondheim" aria-pressed="false">Trondheim</button>
+          <button type="button" class="chip" data-region="Oslo" aria-pressed="false">Oslo</button>
+          <button type="button" class="chip" data-region="Bergen" aria-pressed="false">Bergen</button>
+        </div>
+        <div class="row" role="group" aria-label="Når">
+          <button type="button" class="chip" data-period="idag" aria-pressed="false">I dag</button>
+          <button type="button" class="chip" data-period="helg" aria-pressed="true">Denne helga</button>
+          <button type="button" class="chip" data-period="7d" aria-pressed="false">7 dager</button>
+          <button type="button" class="chip" data-period="30d" aria-pressed="false">30 dager</button>
+          <button type="button" class="chip" data-period="alle" aria-pressed="false">Hele året</button>
+        </div>
+        <div class="row" role="group" aria-label="Hva">
+          <button type="button" class="chip" data-kind="" aria-pressed="true">Alt</button>
+          <button type="button" class="chip" data-kind="konsert" aria-pressed="false">Konsert</button>
+          <button type="button" class="chip" data-kind="teater" aria-pressed="false">Teater</button>
+          <button type="button" class="chip" data-kind="festival" aria-pressed="false">Festival</button>
+          <button type="button" class="chip" data-kind="standup" aria-pressed="false">Standup</button>
+          <button type="button" class="chip" data-kind="kino" aria-pressed="false">Kino</button>
+        </div>
+        <input type="search" class="search" id="q" placeholder="Søk artist, stykke eller sted" aria-label="Søk">
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+
+      <section id="topsec" aria-labelledby="toph" style="padding-top:12px">
+        <h2 id="toph" style="font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 8px">Topp 5 verdt å få med seg</h2>
+        <div class="top5" id="top5"></div>
+      </section>
+
+      <div class="list" id="list"></div>
+    </main>
+  </div>
+
+  <footer>
+    <p>Oppdateres automatisk to ganger i uka. Billettstatus kan ha endret seg siden siste oppdatering – sjekk alltid bestillingssiden. Kino viser lenke til dagens program, siden visningene endrer seg hver dag. Teaterstykker uten kjent sluttdato vises i opptil seks uker etter premieren. Kart: © OpenStreetMap-bidragsytere, © CARTO.</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(() => {
+  const DAY = 86400000;
+  const MONTHS = ['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
+  const WD = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
+  const KIND = { annet: 'Kultur', konsert: 'Konsert', teater: 'Teater', festival: 'Festival', standup: 'Standup', familie: 'Familie', kino: 'Kino' };
+  const STATUS = { i_salg: ['I salg','ok'], faa_igjen: ['Få billetter igjen','warn'], utsolgt: ['Utsolgt','bad'], forsalg: ['Forsalg','warn'], ukjent: ['Sjekk status',''] };
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const pinColor = (k) => css('--pin-' + (k === 'familie' || k === 'annet' ? 'konsert' : k)) || css('--accent');
+
+  const store = { get(k, d) { try { const v = localStorage.getItem('kk-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem('kk-' + k, JSON.stringify(v)); } catch {} } };
+  const st = { period: store.get('period', 'helg'), region: store.get('region', ''), kind: store.get('kind', ''), q: '', near: false, radius: store.get('radius', 50), me: null };
+
+  const parse = (s) => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y, m-1, d); };
+  const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  const fmt = (d) => d.getDate() + '. ' + MONTHS[d.getMonth()];
+  const win = (p) => {
+    const t = today();
+    if (p === 'idag') return [t, t];
+    if (p === 'helg') { const wd = t.getDay(); const sun = new Date(t.getTime() + (wd === 0 ? 0 : 7 - wd) * DAY); const fri = new Date(sun.getTime() - 2*DAY); return [fri < t ? t : fri, sun]; }
+    if (p === '7d') return [t, new Date(t.getTime() + 6*DAY)];
+    if (p === '30d') return [t, new Date(t.getTime() + 29*DAY)];
+    return [t, new Date(t.getTime() + 400*DAY)];
+  };
+  const span = (e) => { const s = parse(e.start); const end = e.end ? parse(e.end) : (e.runOpen ? new Date(s.getTime() + 42*DAY) : s); return [s, end]; };
+  const overlaps = (e, w) => { const [s, end] = span(e); return s <= w[1] && end >= w[0]; };
+  const km = (a, b) => { const R = 6371, r = Math.PI/180; const dLa = (b.lat-a.lat)*r, dLn = (b.lng-a.lng)*r; const x = Math.sin(dLa/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); };
+  const dist = (x) => { const d = km(st.me, x); return d < 1 ? 'under 1 km unna' : Math.round(d) + ' km unna'; };
+  const safe = (u) => typeof u === 'string' && /^https?:\/\//.test(u) ? u : null;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const link = (href, cls, text) => { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+
+  let DATA = { events: [], cinemas: [] };
+
+  // ---------- kart ----------
+  const map = L.map('map', { zoomControl: true, attributionControl: true }).setView([62.2, 8.5], 5);
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap, © CARTO'
+  }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+  let meMarker = null, meCircle = null;
+  const markers = new Map();
+
+  function popup(title, items) {
+    const box = el('div', 'pop'); box.append(el('h3', '', title));
+    const ul = el('ul'); items.forEach((i) => ul.append(i)); box.append(ul); return box;
+  }
+
+  function drawMap(events, cinemas) {
+    layer.clearLayers(); markers.clear();
+    const byVenue = new Map();
+    events.forEach((e) => { const k = e.lat + ',' + e.lng; if (!byVenue.has(k)) byVenue.set(k, []); byVenue.get(k).push(e); });
+    byVenue.forEach((list) => {
+      const e0 = list[0];
+      const icon = L.divIcon({ className: '', html: '<div class="pin" style="background:' + pinColor(e0.kind) + '">' + list.length + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+      const items = list.map((e) => {
+        const li = el('li'); li.append(el('strong', '', e.title)); li.append(el('div', 'd', whenText(e)));
+        const b = safe(e.bookUrl); if (b) li.append(link(b, 'lnk', e.status === 'utsolgt' ? 'Venteliste' : 'Kjøp billett'));
+        return li;
+      });
+      const m = L.marker([e0.lat, e0.lng], { icon }).bindPopup(popup(e0.venue + ', ' + e0.city, items)).addTo(layer);
+      list.forEach((e) => markers.set(e.id, m));
+    });
+    cinemas.forEach((c) => {
+      const icon = L.divIcon({ className: '', html: '<div class="pin" style="background:' + pinColor('kino') + '">🎬</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+      const li = el('li'); li.append(link(c.programUrl, 'lnk', 'Se dagens kinoprogram'));
+      const m = L.marker([c.lat, c.lng], { icon }).bindPopup(popup(c.title, [li])).addTo(layer);
+      markers.set(c.id, m);
+    });
+    const pts = [...events.map((e) => [e.lat, e.lng]), ...cinemas.map((c) => [c.lat, c.lng])];
+    if (st.near && st.me) pts.push([st.me.lat, st.me.lng]);
+    if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 14, animate: false });
+  }
+
+  // ---------- liste ----------
+  function whenText(e) {
+    const [s] = span(e);
+    if (e.end && e.end !== e.start) return (parse(e.start) < today() ? 'Nå' : fmt(s)) + ' – ' + fmt(parse(e.end));
+    if (e.runOpen) return 'Spilles fra ' + fmt(s) + ' (se spilleplan)';
+    return WD[s.getDay()] + ' ' + fmt(s) + (s.getFullYear() !== today().getFullYear() ? ' ' + s.getFullYear() : '') + (e.time ? ' kl. ' + e.time : '');
+  }
+  function card(e) {
+    const c = el('article', 'card'); c.style.setProperty('--kind', pinColor(e.kind));
+    c.append(el('div', 't', e.title));
+    c.append(el('div', 'm', e.venue + ', ' + e.city + ' · ' + whenText(e)));
+    const tags = el('div', 'tags');
+    const s = STATUS[e.status] || STATUS.ukjent; tags.append(el('span', 'tag ' + s[1], s[0]));
+    if (e.salesStart) tags.append(el('span', 'tag warn', 'Salgsstart ' + fmt(parse(e.salesStart))));
+    if (e.isNew) tags.append(el('span', 'tag new', 'Nytt'));
+    tags.append(el('span', 'tag', KIND[e.kind] || e.kind));
+    if (e.price) tags.append(el('span', 'tag', e.price));
+    if (st.near && st.me) tags.append(el('span', 'tag dist', dist(e)));
+    c.append(tags);
+    if (e.desc) c.append(el('p', '', e.desc));
+    const a = el('div', 'acts');
+    const b = safe(e.bookUrl);
+    if (b) a.append(link(b, 'btn' + (e.status === 'utsolgt' ? ' sec' : ''), e.status === 'utsolgt' ? 'Venteliste / videresalg' : e.status === 'ukjent' ? 'Se billetter' : 'Kjøp billett'));
+    const sp = safe(e.spotifyUrl); if (sp) a.append(link(sp, 'lnk', '🎧 Spotify'));
+    const inf = safe(e.infoUrl); if (inf && inf !== b) a.append(link(inf, 'lnk', 'Mer info'));
+    const show = el('button', 'lnk', 'Vis på kart'); show.type = 'button';
+    show.addEventListener('click', () => { const m = markers.get(e.id); if (m) { map.setView(m.getLatLng(), 14); m.openPopup(); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    a.append(show);
+    c.append(a);
+    return c;
+  }
+  function cinemaCard(c) {
+    const n = el('article', 'card'); n.style.setProperty('--kind', pinColor('kino'));
+    n.append(el('div', 't', '🎬 ' + c.title));
+    const m = el('div', 'm', c.city + (st.near && st.me ? ' · ' + dist(c) : '')); n.append(m);
+    const a = el('div', 'acts'); a.append(link(c.programUrl, 'btn', 'Se dagens program og kjøp billett')); n.append(a);
+    return n;
+  }
+
+  function filtered() {
+    const w = win(st.period); const q = st.q.trim().toLowerCase();
+    const near = (x) => !(st.near && st.me) || km(st.me, x) <= st.radius;
+    const reg = (x) => st.near || !st.region || x.region === st.region;
+    const events = st.kind === 'kino' ? [] : DATA.events.filter((e) => overlaps(e, w) && reg(e) && near(e)
+      && (!st.kind || e.kind === st.kind || (st.kind === 'konsert' && e.kind === 'familie'))
+      && (!q || [e.title, e.venue, e.city, e.desc].join(' ').toLowerCase().includes(q)));
+    const cinemas = (!st.kind || st.kind === 'kino') ? DATA.cinemas.filter((c) => reg(c) && near(c) && (!q || (c.title + ' ' + c.city).toLowerCase().includes(q) || q === 'kino')) : [];
+    return { events, cinemas, w };
+  }
+
+  function render() {
+    const { events, cinemas, w } = filtered();
+    const list = document.getElementById('list');
+    if (st.near && st.me) events.sort((a, b) => km(st.me, a) - km(st.me, b));
+    const groups = [];
+    const running = [], days = new Map();
+    events.forEach((e) => { const [s] = span(e); if (s < w[0]) running.push(e); else { if (!days.has(e.start)) days.set(e.start, []); days.get(e.start).push(e); } });
+    const group = (title, wd, items) => { const g = el('section', 'group'); const h = el('h2', '', title); if (wd) h.append(el('span', 'wd', wd)); g.append(h); const cs = el('div', 'cards'); items.forEach((i) => cs.append(i)); g.append(cs); return g; };
+    if (running.length) groups.push(group('Går nå', 'flere datoer', running.map(card)));
+    [...days.keys()].sort().forEach((k) => { const d = parse(k); groups.push(group(fmt(d) + (d.getFullYear() !== today().getFullYear() ? ' ' + d.getFullYear() : ''), WD[d.getDay()], days.get(k).map(card))); });
+    if (cinemas.length) groups.push(group('Kino', 'program hver dag', cinemas.map(cinemaCard)));
+    list.replaceChildren(...(groups.length ? groups : [el('div', 'empty', 'Ingenting funnet med disse valgene. Prøv en lengre periode, et større område eller «Alt».')]));
+    const n = events.length;
+    const where = st.near && st.me ? 'innen ' + st.radius + ' km' : (st.region || 'alle steder');
+    const per = { idag: 'i dag', helg: 'denne helga (' + (w[0].getTime() === w[1].getTime() ? fmt(w[1]) : w[0].getDate() + '.–' + fmt(w[1])) + ')', '7d': 'de neste 7 dagene', '30d': 'de neste 30 dagene', alle: 'det neste året' }[st.period];
+    document.getElementById('status').textContent = n + ' arrangement' + (n === 1 ? '' : 'er') + ' ' + per + ', ' + where + (cinemas.length ? ' · ' + cinemas.length + ' kino' + (cinemas.length > 1 ? 'er' : '') : '');
+    drawMap(events, cinemas);
+    renderTop();
+  }
+
+  function renderTop() {
+    const t = today();
+    const top = DATA.events.filter((e) => e.top != null && span(e)[1] >= t).sort((a, b) => a.top - b.top).slice(0, 5);
+    const box = document.getElementById('top5');
+    document.getElementById('topsec').hidden = !top.length;
+    box.replaceChildren(...top.map((e, i) => { const c = card(e); c.prepend(el('span', 'rank', String(i + 1))); if (e.why) c.querySelector('p') ? c.querySelector('p').textContent = e.why : null; return c; }));
+  }
+
+  // ---------- kontroller ----------
+  const press = (sel, attr, val) => document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)));
+  const sync = () => {
+    press('[data-period]', 'data-period', st.period);
+    press('[data-kind]', 'data-kind', st.kind);
+    press('[data-region]', 'data-region', st.near ? '__none' : st.region);
+    press('[data-radius]', 'data-radius', String(st.radius));
+    document.getElementById('near').setAttribute('aria-pressed', String(st.near));
+    document.querySelectorAll('[data-radius]').forEach((b) => { b.hidden = !st.near; });
+  };
+  document.querySelectorAll('[data-period]').forEach((b) => b.addEventListener('click', () => { st.period = b.dataset.period; store.set('period', st.period); sync(); render(); }));
+  document.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { st.kind = b.dataset.kind; store.set('kind', st.kind); sync(); render(); }));
+  document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('click', () => { st.near = false; st.region = b.dataset.region; store.set('region', st.region); store.set('near', false); sync(); render(); }));
+  document.querySelectorAll('[data-radius]').forEach((b) => b.addEventListener('click', () => { st.radius = Number(b.dataset.radius); store.set('radius', st.radius); sync(); render(); }));
+  document.getElementById('q').addEventListener('input', (ev) => { st.q = ev.target.value; render(); });
+
+  function locate() {
+    const s = document.getElementById('status');
+    if (!navigator.geolocation) { s.textContent = 'Telefonen deler ikke posisjon her. Velg et sted i stedet.'; return; }
+    s.textContent = 'Finner posisjonen din …';
+    navigator.geolocation.getCurrentPosition((p) => {
+      st.me = { lat: p.coords.latitude, lng: p.coords.longitude }; st.near = true; store.set('near', true);
+      if (meMarker) meMarker.remove();
+      meMarker = L.marker([st.me.lat, st.me.lng], { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), zIndexOffset: 1000 }).addTo(map).bindPopup('Du er her');
+      if (meCircle) meCircle.remove();
+      sync(); render();
+    }, (err) => {
+      st.near = false; sync();
+      s.textContent = err.code === 1 ? 'Du har ikke gitt tilgang til posisjon. Slå det på for nettleseren i innstillingene, eller velg et sted.' : 'Fant ikke posisjonen din akkurat nå. Prøv igjen, eller velg et sted.';
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
+  }
+  document.getElementById('near').addEventListener('click', () => { if (st.near) { st.near = false; store.set('near', false); sync(); render(); } else locate(); });
+
+  // ---------- data ----------
+  fetch('events.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    DATA = { events: d.events || [], cinemas: d.cinemas || [] };
+    if (d.updated) { const u = new Date(d.updated); document.getElementById('updated').textContent = 'Oppdatert ' + u.getDate() + '. ' + MONTHS[u.getMonth()] + ' kl. ' + String(u.getHours()).padStart(2, '0') + ':' + String(u.getMinutes()).padStart(2, '0'); }
+    sync(); render();
+    if (store.get('near', false)) locate();
+  }).catch(() => {
+    document.getElementById('updated').textContent = '';
+    document.getElementById('list').replaceChildren(el('div', 'empty', 'Kunne ikke laste arrangementene. Sjekk nettforbindelsen og last siden på nytt.'));
+  });
+})();
+</script>
+</body>
+</html>
