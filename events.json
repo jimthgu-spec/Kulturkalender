@@ -337,7 +337,8 @@
    "venueKey": "bjornsonhuset",
    "lat": 62.738,
    "lng": 7.153,
-   "image": null
+   "image": null,
+   "wiki": "no:Synne Vo"
   },
   {
    "id": "aukra-nyttar",
@@ -415,7 +416,9 @@
    "venueKey": "bjornsonhuset",
    "lat": 62.738,
    "lng": 7.153,
-   "image": null
+   "image": null,
+   "wiki": "Marius Neset",
+   "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
   {
    "id": "mj-domi",
@@ -441,7 +444,9 @@
    "venueKey": "plassen",
    "lat": 62.7372,
    "lng": 7.159,
-   "image": null
+   "image": null,
+   "wiki": "Domi and JD Beck",
+   "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
   {
    "id": "mj-eidsvag",
@@ -467,7 +472,9 @@
    "venueKey": "romsdalsmuseet",
    "lat": 62.7406,
    "lng": 7.1484,
-   "image": null
+   "image": null,
+   "wiki": "Bjørn Eidsvåg",
+   "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
   {
    "id": "mj-diawara",
@@ -493,7 +500,9 @@
    "venueKey": "alexandraparken",
    "lat": 62.7376,
    "lng": 7.1545,
-   "image": null
+   "image": null,
+   "wiki": "Fatoumata Diawara",
+   "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
   {
    "id": "mj-neset-solo",
@@ -519,7 +528,9 @@
    "venueKey": "domkirke",
    "lat": 62.7366,
    "lng": 7.16,
-   "image": null
+   "image": null,
+   "wiki": "Marius Neset",
+   "imageFallback": "https://www.moldejazz.no/uploads/images/_1200x630_crop_center-center_82_none/Moldejazz_Forsidebanner_Desktop_2026-11-04-153835_aaws.jpg?mtime=1793806716"
   },
   {
    "id": "raumarock-2027",
@@ -545,7 +556,8 @@
    "venueKey": "raumarock",
    "lat": 62.5655,
    "lng": 7.684,
-   "image": null
+   "image": null,
+   "wiki": "no:RaumaRock"
   },
   {
    "id": "peer-gynt",
@@ -675,7 +687,8 @@
    "venueKey": "olavshallen",
    "lat": 63.4339,
    "lng": 10.4019,
-   "image": null
+   "image": null,
+   "wiki": "no:DDE (band)"
   },
   {
    "id": "knutsen-ludvigsen",
@@ -727,7 +740,8 @@
    "venueKey": "nidarosdomen",
    "lat": 63.4269,
    "lng": 10.3969,
-   "image": null
+   "image": null,
+   "wiki": "Highasakite"
   },
   {
    "id": "skitbyen",
@@ -805,7 +819,8 @@
    "venueKey": "byscenen",
    "lat": 63.4336,
    "lng": 10.3988,
-   "image": null
+   "image": null,
+   "wiki": "Dagny (singer)"
   },
   {
    "id": "knuste-krukken",
@@ -883,7 +898,8 @@
    "venueKey": "tspektrum",
    "lat": 63.4273,
    "lng": 10.3773,
-   "image": null
+   "image": null,
+   "wiki": "The Book of Mormon (musical)"
   },
   {
    "id": "synne-vo-trd",
@@ -909,7 +925,8 @@
    "venueKey": "byscenen",
    "lat": 63.4336,
    "lng": 10.3988,
-   "image": null
+   "image": null,
+   "wiki": "no:Synne Vo"
   },
   {
    "id": "star-wars-trd",
@@ -935,7 +952,8 @@
    "venueKey": "tspektrum",
    "lat": 63.4273,
    "lng": 10.3773,
-   "image": null
+   "image": null,
+   "wiki": "Star Wars (film)"
   },
   {
    "id": "lukas-graham-trd",
@@ -961,7 +979,8 @@
    "venueKey": "sluppen",
    "lat": 63.399,
    "lng": 10.4,
-   "image": null
+   "image": null,
+   "wiki": "Lukas Graham"
   },
   {
    "id": "karpe-neon",
@@ -987,7 +1006,8 @@
    "venueKey": "ladesletta",
    "lat": 63.441,
    "lng": 10.443,
-   "image": null
+   "image": null,
+   "wiki": "Karpe"
   },
   {
    "id": "rod-stewart",
@@ -1013,7 +1033,8 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null
+   "image": null,
+   "wiki": "Rod Stewart"
   },
   {
    "id": "westlife-trd",
@@ -1039,7 +1060,8 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null
+   "image": null,
+   "wiki": "Westlife"
   },
   {
    "id": "toto",
@@ -1065,7 +1087,8 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null
+   "image": null,
+   "wiki": "Toto (band)"
   },
   {
    "id": "age-sverresborg",
@@ -1091,7 +1114,8 @@
    "venueKey": "sverresborg",
    "lat": 63.42,
    "lng": 10.356,
-   "image": null
+   "image": null,
+   "wiki": "Åge Aleksandersen"
   },
   {
    "id": "bokle-solvguttene",
@@ -1117,7 +1141,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Helene Bøksle"
   },
   {
    "id": "donkeyboy",
@@ -1143,7 +1168,8 @@
    "venueKey": "sentrum",
    "lat": 59.915,
    "lng": 10.753,
-   "image": null
+   "image": null,
+   "wiki": "Donkeyboy"
   },
   {
    "id": "delara",
@@ -1169,7 +1195,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "no:Delara"
   },
   {
    "id": "chris-holsten",
@@ -1195,7 +1222,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "no:Chris Holsten"
   },
   {
    "id": "broiler",
@@ -1221,7 +1249,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Broiler (DJs)"
   },
   {
    "id": "wenche-myhre",
@@ -1247,7 +1276,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Wenche Myhre"
   },
   {
    "id": "ffdp",
@@ -1273,7 +1303,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Five Finger Death Punch"
   },
   {
    "id": "teddy-swims",
@@ -1299,7 +1330,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Teddy Swims"
   },
   {
    "id": "manowar",
@@ -1351,7 +1383,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "James Blunt"
   },
   {
    "id": "brandi-carlile",
@@ -1377,7 +1410,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Brandi Carlile"
   },
   {
    "id": "megadeth",
@@ -1403,7 +1437,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Megadeth"
   },
   {
    "id": "rush",
@@ -1429,7 +1464,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Rush (band)"
   },
   {
    "id": "simple-minds",
@@ -1455,7 +1491,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Simple Minds"
   },
   {
    "id": "in-flames",
@@ -1481,7 +1518,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "In Flames"
   },
   {
    "id": "bryan-adams",
@@ -1507,7 +1545,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Bryan Adams"
   },
   {
    "id": "sombr",
@@ -1533,7 +1572,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Sombr"
   },
   {
    "id": "weezer",
@@ -1559,7 +1599,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Weezer"
   },
   {
    "id": "jorja-smith",
@@ -1611,7 +1652,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "André Rieu"
   },
   {
    "id": "take-that",
@@ -1637,7 +1679,8 @@
    "venueKey": "tjuvholmen",
    "lat": 59.907,
    "lng": 10.72,
-   "image": null
+   "image": null,
+   "wiki": "Take That"
   },
   {
    "id": "nickelback",
@@ -1663,7 +1706,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "Nickelback"
   },
   {
    "id": "santana",
@@ -1689,7 +1733,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Santana (band)"
   },
   {
    "id": "ronan-keating",
@@ -1741,7 +1786,8 @@
    "venueKey": "unity",
    "lat": 59.9037,
    "lng": 10.623,
-   "image": null
+   "image": null,
+   "wiki": "KPop Demon Hunters"
   },
   {
    "id": "till-lindemann",
@@ -1767,7 +1813,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "Till Lindemann"
   },
   {
    "id": "hagle",
@@ -1793,7 +1840,8 @@
    "venueKey": "ospektrum",
    "lat": 59.9129,
    "lng": 10.7548,
-   "image": null
+   "image": null,
+   "wiki": "no:Hagle (artist)"
   },
   {
    "id": "bruce-dickinson",
@@ -1819,7 +1867,8 @@
    "venueKey": "sentrum",
    "lat": 59.915,
    "lng": 10.753,
-   "image": null
+   "image": null,
+   "wiki": "Bruce Dickinson"
   },
   {
    "id": "nordstoga-bergen",
@@ -1845,7 +1894,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Odd Nordstoga"
   },
   {
    "id": "vamp-bergen",
@@ -1871,7 +1921,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Vamp (band)"
   },
   {
    "id": "gundelach-bergen",
@@ -1897,7 +1948,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "no:Gundelach (artist)"
   },
   {
    "id": "husjomfru-bergen",
@@ -1949,7 +2001,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Dagny (singer)"
   },
   {
    "id": "barbereren-bergen",
@@ -1975,7 +2028,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "The Barber of Seville"
   },
   {
    "id": "lukas-graham-bergen",
@@ -2001,7 +2055,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Lukas Graham"
   },
   {
    "id": "rod-stewart-bergen",
@@ -2027,7 +2082,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Rod Stewart"
   },
   {
    "id": "highasakite-bergen",
@@ -2053,7 +2109,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Highasakite"
   },
   {
    "id": "take-that-bergen",
@@ -2079,7 +2136,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Take That"
   },
   {
    "id": "karpe-bergen",
@@ -2105,7 +2163,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "Karpe"
   },
   {
    "id": "postgirobygget-bergen",
@@ -2131,7 +2190,8 @@
    "price": null,
    "runOpen": false,
    "isNew": true,
-   "image": null
+   "image": null,
+   "wiki": "no:Postgirobygget"
   },
   {
    "id": "forjul-museet",
