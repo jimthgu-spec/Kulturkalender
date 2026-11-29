@@ -35,7 +35,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python scripts/fetch_events.py
           else
-            KK_DEBUG=1 python scripts/fetch_events.py --dry-run --only usf-kal,rockefeller-kal,bergenkino-kal,trondelagteater-kal
+            python scripts/fetch_events.py --dry-run
           fi
       - name: Lagre endringer
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'

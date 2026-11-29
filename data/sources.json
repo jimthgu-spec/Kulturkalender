@@ -29,7 +29,9 @@
   "city": "Bergen",
   "lat": 60.397,
   "lng": 5.307,
-  "kind": "konsert"
+  "kind": "konsert",
+  "disabled": true,
+  "why": "Testet 2026-11-29: programmet lastes i nettleseren; konsertene ligger på Ticketmaster"
  },
  {
   "id": "rockefeller-kal",
@@ -40,7 +42,9 @@
   "city": "Oslo",
   "lat": 59.9161,
   "lng": 10.7507,
-  "kind": "konsert"
+  "kind": "konsert",
+  "disabled": true,
+  "why": "Testet 2026-11-29: programmet lastes i nettleseren; konsertene ligger på Ticketmaster"
  },
  {
   "id": "bergenkino-kal",
@@ -51,7 +55,9 @@
   "city": "Bergen",
   "lat": 60.3913,
   "lng": 5.3221,
-  "kind": "kino"
+  "kind": "kino",
+  "disabled": true,
+  "why": "Testet 2026-11-29: filmprogrammet lastes i nettleseren fra et lukket API"
  },
  {
   "id": "teatretvart",
@@ -145,7 +151,9 @@
   "url": "https://www.oik.no/program",
   "follow": "^/tixevents/\\d+",
   "city": "Kristiansund",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD på Tix-sidene"
  },
  {
   "id": "parken",
@@ -209,7 +217,7 @@
   "kind": "teater",
   "maxFollow": 40,
   "disabled": true,
-  "why": "Testet 2026-11-29: ingen JSON-LD på forestillingssidene"
+  "why": "Erstattet av trondelagteater-kal (spilleplanen ligger som JSON i siden)"
  },
  {
   "id": "samfundet",
@@ -513,7 +521,9 @@
   "venue": "Oslo Kino",
   "city": "Oslo",
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: TLS-feil fra serveren"
  },
  {
   "id": "bergenkino",
@@ -524,7 +534,9 @@
   "venue": "Bergen Kino",
   "city": "Bergen",
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD, programmet lastes i nettleseren"
  },
  {
   "id": "aukrakino",
@@ -552,7 +564,9 @@
   "lat": 59.9133,
   "lng": 10.7436,
   "kind": "kino",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen visningsdata i HTML"
  },
  {
   "id": "cinemateket-trd",

@@ -655,7 +655,7 @@ TITLE_KEYS = ("name", "title", "eventName", "event_name", "movieTitle", "headlin
 TIME_KEYS = ("startDate", "start_date", "startTime", "start_time", "startsAt", "starts_at", "start", "time",
              "showtime", "showTime", "dateTime", "datetime", "eventDate", "event_date", "showStart", "eventStart")
 SKIP_OBJ = ("modified", "date_gmt", "filesize", "mime_type", "post_type")
-BAD_TIME = re.compile(r"creat|updat|modif|publi|expir|valid|birth|release|sale", re.I)
+BAD_TIME = re.compile(r"stamp|creat|updat|modif|publi|expir|valid|birth|release|sale", re.I)
 URL_KEYS = ("url", "event_url", "eventUrl", "ticketUrl", "ticket_url", "ticket_link", "product_url", "link", "purchaseUrl")
 IMG_KEYS = ("image", "imageUrl", "image_url", "poster", "posterUrl", "cover", "thumbnail", "featuredImage")
 PLACE_KEYS = ("place", "venue", "hall", "stage", "location", "scene", "venueName", "auditorium")
