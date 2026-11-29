@@ -653,7 +653,9 @@ def fetch_ical(src, ctx):
 
 TITLE_KEYS = ("name", "title", "eventName", "event_name", "movieTitle", "headline", "productionName")
 TIME_KEYS = ("startDate", "start_date", "startTime", "start_time", "startsAt", "starts_at", "start", "time",
-             "showtime", "showTime", "dateTime", "datetime", "eventDate", "event_date", "date", "showStart")
+             "showtime", "showTime", "dateTime", "datetime", "eventDate", "event_date", "showStart", "eventStart")
+SKIP_OBJ = ("modified", "date_gmt", "filesize", "mime_type", "post_type")
+BAD_TIME = re.compile(r"creat|updat|modif|publi|expir|valid|birth|release|sale", re.I)
 URL_KEYS = ("url", "event_url", "eventUrl", "ticketUrl", "ticket_url", "ticket_link", "product_url", "link", "purchaseUrl")
 IMG_KEYS = ("image", "imageUrl", "image_url", "poster", "posterUrl", "cover", "thumbnail", "featuredImage")
 PLACE_KEYS = ("place", "venue", "hall", "stage", "location", "scene", "venueName", "auditorium")
@@ -664,7 +666,7 @@ def _str(v):
     if isinstance(v, str):
         return v.strip()
     if isinstance(v, dict):
-        for k in ("name", "title", "label", "rendered", "url", "src"):
+        for k in ("name", "title", "label", "rendered", "url", "src", "iso"):
             if isinstance(v.get(k), str):
                 return v[k].strip()
     return None
@@ -703,8 +705,17 @@ def walk_events(o, inherited=None, depth=0):
         return
     if not isinstance(o, dict):
         return
+    if any(k in o for k in SKIP_OBJ):
+        return
     title = _pick(o, TITLE_KEYS)
     when = _pick(o, TIME_KEYS, lambda v: bool(DATE_RE.match(v)))
+    if not when:  # andre nøkler med «date»/«time»/«start» i navnet
+        for k, v in o.items():
+            if re.search(r"date|time|start", k, re.I) and not BAD_TIME.search(k):
+                v = _str(v)
+                if v and DATE_RE.match(v):
+                    when = v
+                    break
     if when and (title or inherited):
         yield o, (title or inherited.get("title")), when, inherited
     ctx = inherited
@@ -762,6 +773,10 @@ def fetch_embedded(src, ctx):
                     "extId": f"{src['id']}:{norm(title)[:40]}:{sd}:{st}",
                 })
         log(f"  {len(blobs)} JSON-blokker, {n} arrangementslignende objekter")
+        if debug and not n:
+            hits = re.findall(r'"([A-Za-z_]+)":\s*"(20\d\d-\d\d-\d\d[^"]{0,20})"', json.dumps(blobs, ensure_ascii=False))
+            log("   datofelt:", sorted({k for k, _ in hits})[:40], hits[:5])
+            log("   start:", json.dumps(blobs, ensure_ascii=False)[:1500])
     return out
 
 
