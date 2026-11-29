@@ -70,7 +70,9 @@
   "lat": 62.7372,
   "lng": 7.159,
   "kind": "teater",
-  "maxFollow": 40
+  "maxFollow": 40,
+  "disabled": true,
+  "why": "Testet 2026-11-29: ingen JSON-LD på forestillingssidene"
  },
  {
   "id": "moldejazz",
