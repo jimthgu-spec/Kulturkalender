@@ -225,7 +225,7 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
   </div>
 
   <footer>
-    <p>Oppdateres automatisk to ganger i uka. Billettstatus kan ha endret seg siden siste oppdatering – sjekk alltid bestillingssiden. Kino viser lenke til dagens program, siden visningene endrer seg hver dag. Teaterstykker uten kjent sluttdato vises i opptil seks uker etter premieren. Posisjonen din brukes bare i nettleseren for å finne arrangementer i nærheten, og lagres ikke hos oss. Stedsøk: © OpenStreetMap / Nominatim. Kart: © OpenStreetMap-bidragsytere.</p>
+    <p>Oppdateres automatisk to ganger i uka. Billettstatus kan ha endret seg siden siste oppdatering – sjekk alltid bestillingssiden. Kino viser lenke til dagens program, siden visningene endrer seg hver dag. Teaterstykker uten kjent sluttdato vises i opptil seks uker etter premieren. Posisjonen din brukes bare i nettleseren for å finne arrangementer i nærheten, og lagres ikke hos oss. Stedsøk: © OpenStreetMap / Nominatim. Kart: © OpenStreetMap-bidragsytere. Noen artistbilder er hentet fra Wikipedia / Wikimedia Commons.</p>
   </footer>
 </div>
 
@@ -381,7 +381,19 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
     }
     return m;
   }
-  const showOnMap = (id) => { const m = markers.get(id); if (m) { map.setView(m.getLatLng(), 14); m.openPopup(); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  // Arrangementer utenfor valgt filter (f.eks. fra Topp 5) har ingen pinne ennå: lag en midlertidig.
+  let tmpMarker = null;
+  const showOnMap = (id) => {
+    let m = markers.get(id);
+    if (!m) {
+      const x = DATA.events.find((e) => e.id === id) || DATA.cinemas.find((c) => c.id === id); if (!x) return;
+      if (tmpMarker) tmpMarker.remove();
+      const venue = x.venue || x.title;
+      tmpMarker = m = L.marker([x.lat, x.lng], { icon: L.divIcon({ className: '', html: '<div class="pin" style="background:' + pinColor(x.kind || 'kino') + '">1</div>', iconSize: [28, 28], iconAnchor: [14, 14] }) })
+        .bindPopup(popup(venue + ', ' + x.city, [el('li', '', x.title + (x.start ? ' · ' + whenText(x) : ''))], venue.replace(/\s*\(.*?\)/g, '') + ', ' + x.city)).addTo(layer);
+    }
+    map.setView(m.getLatLng(), 14); m.openPopup(); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   function card(e, opt = {}) {
     const [s] = span(e);
@@ -620,12 +632,37 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
     } else go();
   }
 
+  // ---------- bilder fra Wikipedia ----------
+  // Arrangementer uten eget bilde har "wiki": "Tittel" (engelsk) eller "no:Tittel" (norsk). Bildet hentes fra Wikipedia i nettleseren.
+  function loadWikiImages() {
+    const need = DATA.events.filter((e) => !e.image && e.wiki);
+    const byLang = {};
+    need.forEach((e) => { const m = /^([a-z]{2}):(.+)$/.exec(e.wiki); const lang = m ? m[1] : 'en', t = m ? m[2] : e.wiki; ((byLang[lang] ||= {})[t] ||= []).push(e); });
+    const jobs = [];
+    Object.entries(byLang).forEach(([lang, want]) => {
+      const titles = Object.keys(want);
+      for (let i = 0; i < titles.length; i += 50) {
+        const q = new URLSearchParams({ action: 'query', format: 'json', origin: '*', prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '900', redirects: '1', titles: titles.slice(i, i + 50).join('|') });
+        jobs.push(fetch('https://' + lang + '.wikipedia.org/w/api.php?' + q).then((r) => r.json()).then((j) => {
+          const qr = j.query || {}; const alias = {};
+          [...(qr.normalized || []), ...(qr.redirects || [])].forEach((n) => { alias[n.to] = (alias[n.to] || []).concat(alias[n.from] || [], [n.from]); });
+          Object.values(qr.pages || {}).forEach((pg) => {
+            const src = pg.thumbnail && pg.thumbnail.source; if (!src) return;
+            [pg.title, ...(alias[pg.title] || [])].forEach((n) => (want[n] || []).forEach((e) => { e.image = src; e.imageCredit = 'Wikipedia'; }));
+          });
+        }).catch(() => {}));
+      }
+    });
+    Promise.all(jobs).then(() => { DATA.events.forEach((e) => { if (!e.image && e.imageFallback) e.image = e.imageFallback; }); render(); });
+  }
+
   // ---------- data ----------
   fetch('events.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     DATA = { events: d.events || [], cinemas: d.cinemas || [] };
     if (d.updated) { const u = new Date(d.updated); document.getElementById('updated').textContent = 'Oppdatert ' + u.getDate() + '. ' + MONTHS[u.getMonth()] + ' kl. ' + String(u.getHours()).padStart(2, '0') + ':' + String(u.getMinutes()).padStart(2, '0'); }
     sync(); render();
     startLocation();
+    loadWikiImages();
   }).catch(() => {
     document.getElementById('updated').textContent = '';
     document.getElementById('list').replaceChildren(el('div', 'empty', 'Kunne ikke laste arrangementene. Sjekk nettforbindelsen og last siden på nytt.'));
