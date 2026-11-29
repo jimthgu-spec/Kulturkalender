@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 /* Layout: kart øverst (fast høyde), filterlinje som klistrer seg, liste under. Én kolonne på mobil, kart ved siden av liste på brede skjermer. */
@@ -42,6 +42,7 @@ h1 { font-family: var(--display); font-weight: 600; font-size: 1.9rem; margin: 0
 .layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .layout > * { min-width: 0; }
 html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } } /* «clip» lar kartet klistre seg fast (sticky) på brede skjermer */
 @media (min-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .mapbox { position: sticky; top: 12px; } }
 .mapbox { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
 #map { height: 42vh; min-height: 260px; max-height: 520px; width: 100%; }
@@ -75,32 +76,100 @@ html, body { overflow-x: hidden; }
 .list { display: flex; flex-direction: column; gap: 18px; padding-block: 12px 40px; }
 .group h2 { font-family: var(--display); font-weight: 500; font-size: 1.05rem; margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
 .group h2 .wd { color: var(--muted); font-family: var(--text); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
-.cards { display: flex; flex-direction: column; gap: 8px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--kind, var(--line)); min-width: 0; }
-.card .t { font-weight: 600; font-size: .98rem; }
-.card .m { color: var(--muted); font-size: .8rem; line-height: 1.4; }
-.card p { margin: 0; font-size: .85rem; line-height: 1.45; }
-.tags { display: flex; flex-wrap: wrap; gap: 5px; }
-.tag { font-size: .7rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.tag.ok { color: var(--ok); border-color: var(--ok); } .tag.warn { color: var(--warn); border-color: var(--warn); } .tag.bad { color: var(--bad); border-color: var(--bad); }
-.tag.new { color: var(--fg); border-color: var(--fg); } .tag.dist { color: var(--accent); border-color: var(--accent); }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 2px; }
 .btn { text-decoration: none; font-size: .82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--fg); color: var(--bg); }
 .btn.sec { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .lnk { font-size: .82rem; text-underline-offset: 3px; background: none; border: 0; padding: 0; color: var(--fg); cursor: pointer; text-decoration: underline; font-family: inherit; }
 .empty { padding: 20px; border: 1px dashed var(--line); border-radius: var(--r); color: var(--muted); }
-.top5 { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-.top5 .card { flex: 0 0 min(78vw, 250px); }
-.top5 .rank { font-family: var(--display); font-size: 1.3rem; color: var(--muted); line-height: 1; }
+
+/* ---------- Arrangementskort: stort bilde, mørkt tekstfelt, levende merker ---------- */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.ev { --ink: #f4f2ee; --ink-2: #b9bcc2; --card: #15171b; position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--card); color: var(--ink);
+  border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 24px -12px rgba(0,0,0,.45); transition: transform .25s ease, box-shadow .25s ease; }
+.ev:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(0,0,0,.14), 0 16px 32px -14px rgba(0,0,0,.55); }
+.ev.hl { outline: 3px solid var(--kind); outline-offset: 2px; }
+.ev .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--art, #2a2d33); }
+.ev .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease, opacity .4s ease; opacity: 0; }
+.ev .media img.on { opacity: 1; }
+.ev:hover .media img { transform: scale(1.05); }
+.ev .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), transparent 45%); pointer-events: none; }
+.ev .art { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.4rem; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.ev .art::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 15%, rgba(255,255,255,.22), transparent 40%), repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 14px); }
+.ev .art span { position: relative; }
+.ev.sold .media img, .ev.sold .art { filter: grayscale(1) brightness(.75); }
+.ev .date { position: absolute; z-index: 1; top: 10px; left: 10px; background: #fff; color: #111; border-radius: 10px; padding: 5px 9px 6px; text-align: center; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.ev .date b { display: block; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+.ev .date small { display: block; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; color: #555; }
+.ev .badges { position: absolute; z-index: 1; top: 10px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: .7rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: rgba(15,16,19,.78); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); white-space: nowrap; }
+.pill.live { background: #d3262f; }
+.pill.soon { background: #fff; color: #111; }
+.pill.warn { background: #f1a33b; color: #1d1405; }
+.pill.bad { background: rgba(255,255,255,.92); color: #8f1d1d; }
+.pill.new { background: #2fb36b; color: #04170c; }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.live .dot { animation: pulse 1.4s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.8); } 100% { box-shadow: 0 0 0 8px rgba(255,255,255,0); } }
+.ev .body { position: relative; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ev .eyebrow { align-self: flex-start; max-width: calc(100% + 16px); margin: -30px 0 0 -16px; padding: 9px 16px 4px; background: var(--card); font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; z-index: 1; }
+.ev h3 { margin: 0; font-size: 1.3rem; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ev h3::after { content: ""; display: block; height: 4px; width: 0; margin-top: 8px; background: var(--kind); border-radius: 2px; transition: width .35s ease; }
+.ev:hover h3::after, .ev:focus-within h3::after { width: 64px; }
+.ev .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8rem; color: var(--ink-2); }
+.ev .meta span { white-space: nowrap; }
+.ev .meta .dist { color: var(--ink); font-weight: 600; }
+.ev .desc { margin: 0; font-size: .85rem; line-height: 1.45; color: #d6d8dc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+.ev .desc.open { -webkit-line-clamp: unset; display: block; }
+.ev .acts { margin-top: auto; padding-top: 4px; gap: 8px; }
+.ev .btn { background: var(--ink); color: #111; min-height: 40px; display: inline-flex; align-items: center; padding: 8px 16px; }
+.ev .btn:hover { background: #fff; }
+.ev .btn.sec { background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,.3); }
+.ev .ico { min-height: 40px; min-width: 40px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--ink); text-decoration: none; font: inherit; font-size: .8rem; padding: 0 12px; cursor: pointer; }
+.ev .ico:hover { background: rgba(255,255,255,.1); }
+.ev .btn:focus-visible, .ev .ico:focus-visible, .ev .desc:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; }
+
+/* Topp 5: sveipbar karusell */
+.top5wrap { position: relative; }
+.top5 { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 2px 2px 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.top5::-webkit-scrollbar { display: none; }
+.top5 .ev { flex: 0 0 min(86%, 460px); scroll-snap-align: start; }
+.top5 .ev .media { aspect-ratio: 4 / 3; }
+.top5 .ev h3 { font-size: 1.55rem; }
+.top5 .rank { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 3rem; font-weight: 800; line-height: 1; color: #fff; letter-spacing: -.04em; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.top5 .ev .date { left: auto; right: 10px; top: auto; bottom: 14px; }
+.top5 .ev .eyebrow { margin-top: 0; padding-top: 12px; }
+.carnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: var(--line); cursor: pointer; transition: width .25s ease, background .25s ease; }
+.dots button[aria-current="true"] { width: 22px; background: var(--fg); }
+.arrows { display: flex; gap: 6px; }
+.arrows button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; font-size: 1rem; }
+.secthead { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 500; font-size: 1.15rem; margin: 0 0 10px; }
+.livedot { width: 8px; height: 8px; border-radius: 50%; background: #d3262f; display: inline-block; animation: pulseR 1.6s ease-out infinite; }
+@keyframes pulseR { 0% { box-shadow: 0 0 0 0 rgba(211,38,47,.6); } 100% { box-shadow: 0 0 0 8px rgba(211,38,47,0); } }
+.pop img { width: 100%; height: 70px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 4px; }
+
+/* Mobil: kompakt kart, filtre som ikke dekker skjermen, kort i full bredde */
+@media (max-width: 699px) {
+  #map { height: 34vh; min-height: 220px; }
+  .filters { position: static; }
+  .wrap { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  h1 { font-size: 1.6rem; }
+  .ev h3 { font-size: 1.4rem; }
+  .arrows { display: none; }
+}
+@media (hover: none) { .ev:hover { transform: none; } .ev:hover .media img { transform: none; } .ev:active { transform: scale(.985); } }
 footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block: 0 32px; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <h1>Kulturkart</h1>
-    <span class="sub" id="updated">Laster …</span>
+    <span class="sub"><span class="livedot" aria-hidden="true"></span> <span id="updated">Laster …</span></span>
   </header>
   <p class="lede" id="lede">Konserter, teater, festivaler og kino i Romsdal, Trondheim, Oslo og Bergen.</p>
 
@@ -143,9 +212,12 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
         <div class="status" id="status" aria-live="polite"></div>
       </div>
 
-      <section id="topsec" aria-labelledby="toph" style="padding-top:12px">
-        <h2 id="toph" style="font-family:var(--display);font-weight:500;font-size:1.05rem;margin:0 0 8px">Topp 5 verdt å få med seg</h2>
-        <div class="top5" id="top5"></div>
+      <section id="topsec" aria-labelledby="toph" style="padding-top:14px">
+        <h2 id="toph" class="secthead">Topp 5 verdt å få med seg</h2>
+        <div class="top5wrap">
+          <div class="top5" id="top5" tabindex="0" aria-label="Topp 5, sveip for flere"></div>
+          <div class="carnav"><div class="dots" id="dots"></div><div class="arrows"><button type="button" id="prev" aria-label="Forrige">‹</button><button type="button" id="next" aria-label="Neste">›</button></div></div>
+        </div>
       </section>
 
       <div class="list" id="list"></div>
@@ -223,7 +295,7 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
       const e0 = list[0];
       const icon = L.divIcon({ className: '', html: '<div class="pin" style="background:' + pinColor(e0.kind) + '">' + list.length + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
       const items = list.map((e) => {
-        const li = el('li'); li.append(el('strong', '', e.title)); li.append(el('div', 'd', whenText(e)));
+        const li = el('li'); const im = safe(e.image); if (im) { const i = new Image(); i.src = im; i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); li.append(i); } li.append(el('strong', '', e.title)); li.append(el('div', 'd', whenText(e)));
         const b = safe(e.bookUrl); if (b) li.append(link(b, 'lnk', e.status === 'utsolgt' ? 'Venteliste' : 'Kjøp billett'));
         return li;
       });
@@ -253,35 +325,116 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
     if (e.runOpen) return 'Spilles fra ' + fmt(s) + ' (se spilleplan)';
     return WD[s.getDay()] + ' ' + fmt(s) + (s.getFullYear() !== today().getFullYear() ? ' ' + s.getFullYear() : '') + (e.time ? ' kl. ' + e.time : '');
   }
-  function card(e) {
-    const c = el('article', 'card'); c.style.setProperty('--kind', pinColor(e.kind));
-    c.append(el('div', 't', e.title));
-    c.append(el('div', 'm', e.venue + ', ' + e.city + ' · ' + whenText(e)));
-    const tags = el('div', 'tags');
-    const s = STATUS[e.status] || STATUS.ukjent; tags.append(el('span', 'tag ' + s[1], s[0]));
-    if (e.salesStart) tags.append(el('span', 'tag warn', 'Salgsstart ' + fmt(parse(e.salesStart))));
-    if (e.isNew) tags.append(el('span', 'tag new', 'Nytt'));
-    tags.append(el('span', 'tag', KIND[e.kind] || e.kind));
-    if (e.price) tags.append(el('span', 'tag', e.price));
-    if (st.near && st.me) tags.append(el('span', 'tag dist', dist(e)));
-    c.append(tags);
-    if (e.desc) c.append(el('p', '', e.desc));
+  // ---------- kort ----------
+  const EMOJI = { konsert: '🎸', teater: '🎭', festival: '🎪', standup: '🎤', familie: '🎈', annet: '✨', kino: '🎬' };
+  const hash = (s) => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h; };
+  // Eget «plakat»-bakteppe når arrangementet mangler bilde, eller bildet ikke laster.
+  const artBg = (seed) => { const h = hash(seed) % 360; return 'linear-gradient(135deg, hsl(' + h + ' 62% 42%), hsl(' + ((h + 50) % 360) + ' 70% 16%))'; };
+  const startAt = (e) => { const d = parse(e.start); if (e.time && /^\d{1,2}:\d{2}/.test(e.time)) { const [h, m] = e.time.split(':').map(Number); d.setHours(h, m); } else d.setHours(19, 0); return d; };
+
+  // Levende merke: «Pågår nå», «Om 45 min», «I kveld», «I morgen» … oppdateres hvert minutt.
+  function liveBadge(e) {
+    const now = new Date(), t = today(), [s, end] = span(e);
+    if (e.end && e.end !== e.start || e.runOpen) {
+      if (s <= t && end >= t) return ['live', 'Går nå'];
+      const dd = Math.round((s - t) / DAY);
+      return dd === 1 ? ['soon', 'Premiere i morgen'] : dd > 1 && dd <= 7 ? ['', 'Premiere om ' + dd + ' dager'] : null;
+    }
+    const at = startAt(e), min = Math.round((at - now) / 60000);
+    if (min <= 0 && min > -150) return ['live', 'Pågår nå'];
+    if (min > 0 && min < 180) return ['live', 'Om ' + (min < 60 ? min + ' min' : Math.floor(min / 60) + ' t ' + (min % 60) + ' min')];
+    const dd = Math.round((s - t) / DAY);
+    if (dd === 0 && min > 0) return ['soon', (at.getHours() >= 17 ? 'I kveld' : 'I dag') + (e.time ? ' ' + e.time : '')];
+    if (dd === 1) return ['soon', 'I morgen' + (e.time ? ' ' + e.time : '')];
+    if (dd > 1 && dd <= 6) return ['', WD[s.getDay()]];
+    return null;
+  }
+  function paintLive(box, e) {
+    const b = liveBadge(e); box.replaceChildren();
+    if (b) { const p = el('span', 'pill ' + b[0]); if (b[0] === 'live') p.append(el('span', 'dot')); p.append(document.createTextNode(b[1])); box.append(p); }
+    if (e.status === 'faa_igjen') box.append(el('span', 'pill warn', 'Få billetter igjen'));
+    if (e.status === 'utsolgt') box.append(el('span', 'pill bad', 'Utsolgt'));
+    if (e.salesStart && parse(e.salesStart) > today()) box.append(el('span', 'pill warn', 'Salg ' + fmt(parse(e.salesStart))));
+    if (e.isNew) box.append(el('span', 'pill new', 'Nytt'));
+  }
+  const liveBoxes = new Map();
+  const tick = () => liveBoxes.forEach((e, box) => { if (box.isConnected) paintLive(box, e); else liveBoxes.delete(box); });
+  setInterval(tick, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+  // Kortene glir inn når de kommer til syne.
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+
+  function media(seed, emoji, img, alt) {
+    const m = el('div', 'media'); m.style.setProperty('--art', artBg(seed));
+    const art = el('div', 'art'); art.append(el('span', '', emoji)); art.setAttribute('aria-hidden', 'true'); m.append(art);
+    const src = safe(img);
+    if (src) {
+      const i = new Image(); i.alt = alt; i.loading = 'lazy'; i.decoding = 'async'; i.referrerPolicy = 'no-referrer';
+      i.addEventListener('load', () => { i.classList.add('on'); art.hidden = true; });
+      i.addEventListener('error', () => i.remove());
+      i.src = src; m.append(i);
+    }
+    return m;
+  }
+  const showOnMap = (id) => { const m = markers.get(id); if (m) { map.setView(m.getLatLng(), 14); m.openPopup(); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+
+  function card(e, opt = {}) {
+    const [s] = span(e);
+    const c = el('article', 'ev' + (e.status === 'utsolgt' ? ' sold' : '') + (io ? ' reveal' : '')); c.style.setProperty('--kind', pinColor(e.kind));
+    c.dataset.id = e.id;
+    const m = media(e.id, EMOJI[e.kind] || '✨', e.image, e.title);
+    const date = el('div', 'date'); date.append(el('b', '', String(s.getDate())), el('small', '', MONTHS[s.getMonth()])); m.append(date);
+    const badges = el('div', 'badges'); paintLive(badges, e); liveBoxes.set(badges, e); m.append(badges);
+    if (opt.rank) m.append(el('span', 'rank', String(opt.rank)));
+    c.append(m);
+    const body = el('div', 'body');
+    body.append(el('div', 'eyebrow', (KIND[e.kind] || e.kind) + ' · ' + e.venue + ', ' + e.city));
+    body.append(el('h3', '', e.title));
+    const meta = el('div', 'meta');
+    meta.append(el('span', '', '🗓 ' + whenText(e)));
+    if (e.price) meta.append(el('span', '', '🎟 ' + e.price));
+    if (st.near && st.me) meta.append(el('span', 'dist', '📍 ' + dist(e)));
+    body.append(meta);
+    const text = opt.why || e.desc;
+    if (text) {
+      const p = el('p', 'desc', text); p.tabIndex = 0; p.setAttribute('role', 'button'); p.setAttribute('aria-expanded', 'false'); p.title = 'Trykk for å lese mer';
+      const tog = () => { const o = p.classList.toggle('open'); p.setAttribute('aria-expanded', String(o)); };
+      p.addEventListener('click', tog); p.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(); } });
+      body.append(p);
+    }
     const a = el('div', 'acts');
     const b = safe(e.bookUrl);
     if (b) a.append(link(b, 'btn' + (e.status === 'utsolgt' ? ' sec' : ''), e.status === 'utsolgt' ? 'Venteliste / videresalg' : e.status === 'ukjent' ? 'Se billetter' : 'Kjøp billett'));
-    const sp = safe(e.spotifyUrl); if (sp) a.append(link(sp, 'lnk', '🎧 Spotify'));
-    const inf = safe(e.infoUrl); if (inf && inf !== b) a.append(link(inf, 'lnk', 'Mer info'));
-    const show = el('button', 'lnk', 'Vis på kart'); show.type = 'button';
-    show.addEventListener('click', () => { const m = markers.get(e.id); if (m) { map.setView(m.getLatLng(), 14); m.openPopup(); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    const sp = safe(e.spotifyUrl); if (sp) { const l = link(sp, 'ico', '🎧'); l.setAttribute('aria-label', 'Hør på Spotify'); a.append(l); }
+    const inf = safe(e.infoUrl); if (inf && inf !== b) a.append(link(inf, 'ico', 'Info'));
+    const show = el('button', 'ico', '🗺'); show.type = 'button'; show.setAttribute('aria-label', 'Vis på kart'); show.title = 'Vis på kart';
+    show.addEventListener('click', () => showOnMap(e.id));
     a.append(show);
-    c.append(a);
+    body.append(a);
+    c.append(body);
+    // Pek på kortet → markøren på kartet hopper.
+    c.addEventListener('mouseenter', () => bounce(e.id));
+    if (io) io.observe(c);
     return c;
   }
+  function bounce(id) {
+    const m = markers.get(id); const n = m && m.getElement && m.getElement(); const pin = n && n.querySelector('.pin');
+    if (pin && pin.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) pin.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-10px) scale(1.25)' }, { transform: 'translateY(0) scale(1)' }], { duration: 500, easing: 'ease-out' });
+  }
   function cinemaCard(c) {
-    const n = el('article', 'card'); n.style.setProperty('--kind', pinColor('kino'));
-    n.append(el('div', 't', '🎬 ' + c.title));
-    const m = el('div', 'm', c.city + (st.near && st.me ? ' · ' + dist(c) : '')); n.append(m);
-    const a = el('div', 'acts'); a.append(link(c.programUrl, 'btn', 'Se dagens program og kjøp billett')); n.append(a);
+    const n = el('article', 'ev' + (io ? ' reveal' : '')); n.style.setProperty('--kind', pinColor('kino'));
+    const m = media(c.id, '🎬', c.image, c.title);
+    const badges = el('div', 'badges'); badges.append(el('span', 'pill', 'Program hver dag')); m.append(badges);
+    n.append(m);
+    const body = el('div', 'body');
+    body.append(el('div', 'eyebrow', 'Kino · ' + c.city));
+    body.append(el('h3', '', c.title));
+    if (st.near && st.me) { const meta = el('div', 'meta'); meta.append(el('span', 'dist', '📍 ' + dist(c))); body.append(meta); }
+    const a = el('div', 'acts'); a.append(link(c.programUrl, 'btn', 'Se dagens program'));
+    const show = el('button', 'ico', '🗺'); show.type = 'button'; show.setAttribute('aria-label', 'Vis på kart'); show.addEventListener('click', () => showOnMap(c.id)); a.append(show);
+    body.append(a); n.append(body);
+    if (io) io.observe(n);
     return n;
   }
 
@@ -342,14 +495,28 @@ footer { color: var(--muted); font-size: .78rem; line-height: 1.5; padding-block
     return out;
   }
 
+  let carTimer = null, carPaused = false;
   function renderTop() {
     const t = today();
     const inArea = (e) => (st.near && st.me) ? km(st.me, e) <= Math.max(st.radius, 150) : (!st.region || e.region === st.region);
     const top = DATA.events.filter((e) => e.top != null && span(e)[1] >= t && inArea(e)).sort((a, b) => a.top - b.top).slice(0, 5);
-    const box = document.getElementById('top5');
+    const box = document.getElementById('top5'), dots = document.getElementById('dots');
     document.getElementById('topsec').hidden = !top.length;
-    box.replaceChildren(...top.map((e, i) => { const c = card(e); c.prepend(el('span', 'rank', String(i + 1))); if (e.why) { const p = c.querySelector('p') || c.insertBefore(el('p'), c.querySelector('.acts')); p.textContent = e.why; } return c; }));
+    box.replaceChildren(...top.map((e, i) => { const c = card(e, { rank: i + 1, why: e.why }); c.classList.remove('reveal'); return c; }));
+    box.scrollLeft = 0;
+    dots.replaceChildren(...top.map((e, i) => { const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', 'Gå til nr. ' + (i + 1)); d.addEventListener('click', () => { carPaused = true; go(i); }); return d; }));
+    markDot();
   }
+  const top5El = document.getElementById('top5');
+  const curIdx = () => { const cs = [...top5El.children]; if (!cs.length) return 0; const x = top5El.scrollLeft; let best = 0; cs.forEach((c, i) => { if (Math.abs(c.offsetLeft - top5El.offsetLeft - x) < Math.abs(cs[best].offsetLeft - top5El.offsetLeft - x)) best = i; }); return best; };
+  const go = (i) => { const cs = top5El.children; if (!cs.length) return; const n = (i + cs.length) % cs.length; top5El.scrollTo({ left: cs[n].offsetLeft - top5El.offsetLeft, behavior: 'smooth' }); };
+  const markDot = () => { const i = curIdx(); [...document.getElementById('dots').children].forEach((d, k) => d.setAttribute('aria-current', String(k === i))); };
+  top5El.addEventListener('scroll', () => { cancelAnimationFrame(markDot.f); markDot.f = requestAnimationFrame(markDot); }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((ev) => top5El.addEventListener(ev, () => { carPaused = true; }, { passive: true }));
+  document.getElementById('prev').addEventListener('click', () => { carPaused = true; go(curIdx() - 1); });
+  document.getElementById('next').addEventListener('click', () => { carPaused = true; go(curIdx() + 1); });
+  // Karusellen blar av seg selv til brukeren tar over (ikke ved redusert bevegelse).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) carTimer = setInterval(() => { if (!carPaused && !document.hidden) go(curIdx() + 1); }, 6000);
 
   // ---------- kontroller ----------
   const press = (sel, attr, val) => document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)));
