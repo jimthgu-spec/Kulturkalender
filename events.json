@@ -390,7 +390,7 @@
    "venueKey": "aukra",
    "lat": 62.785,
    "lng": 6.92,
-   "image": null
+   "image": "https://dx-cw-static-files.imgix.net/419/all-4-love---konsert-med-gossen-gospel-voices-sondag-14--februar-kl--19-00.png?w=1200&auto=compress"
   },
   {
    "id": "mj-neset-cabaret",
@@ -714,7 +714,7 @@
    "venueKey": "tt",
    "lat": 63.4293,
    "lng": 10.3921,
-   "image": "https://www.trondelag-teater.no/app/uploads/2026/04/NYTT%C3%85RSKONSERT-forside2.jpg"
+   "image": "https://www.trondelag-teater.no/app/uploads/2026/04/NYTTA%CC%8ARSKONSERT-forside2.jpg"
   },
   {
    "id": "highasakite",
