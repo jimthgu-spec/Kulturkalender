@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T16:26+01:00",
+ "updated": "2026-12-01T23:37+01:00",
  "events": [
   {
    "id": "stargate",
@@ -120,177 +120,7 @@
     "detnorsketeatret:run:sostrene|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
-   "baseline": true
-  },
-  {
-   "id": "forjul-museet",
-   "title": "Førjulshelg på Romsdalsmuseet",
-   "kind": "annet",
-   "region": "Romsdal",
-   "venue": "Romsdalsmuseet",
-   "city": "Molde",
-   "venueKey": "museet",
-   "lat": 62.7406,
-   "lng": 7.1484,
-   "start": "2026-11-29",
-   "end": null,
-   "time": "11:00",
-   "desc": "Julemarked og konserter kl. 13 på friluftsmuseet.",
-   "bookUrl": "https://www.moldepuls.com/eventkalender/frjulshelg-p-romsdalsmuseet-1-wca3f",
-   "status": "ukjent",
-   "salesStart": null,
-   "spotifyUrl": null,
-   "infoUrl": null,
-   "top": null,
-   "why": null,
-   "price": "Gratis",
-   "runOpen": false,
-   "isNew": true,
-   "image": "https://static1.squarespace.com/static/663b6ccaa00f2f25e81db885/6641f40a9edb8870e5feb467/6af20aa704fe606d78b20f54/1794247400152/Leikaringen+jul+26.jpg?format=1500w",
-   "origin": "manuell",
-   "firstSeen": "2026-11-29"
-  },
-  {
-   "id": "alesund-symfoniorkester-20261129-alesund",
-   "title": "Ålesund symfoniorkester",
-   "kind": "annet",
-   "region": "Romsdal",
-   "venue": "Parken Kulturhus",
-   "city": "Ålesund",
-   "start": "2026-11-29",
-   "end": null,
-   "time": "17:00",
-   "desc": "Dirigent: Tom GontierSolist: Nikolas Fehr, orgelMed 123.klang ved Lisbet LislevatnSøndag 29.nove...",
-   "bookUrl": "https://www.parkenkulturhus.no/program/43180-alesund-symfoniorkester/",
-   "status": "utsolgt",
-   "salesStart": null,
-   "presaleStart": null,
-   "spotifyUrl": null,
-   "infoUrl": "https://www.parkenkulturhus.no/program/43180-alesund-symfoniorkester/",
-   "top": null,
-   "why": null,
-   "price": null,
-   "runOpen": false,
-   "isNew": false,
-   "screenings": null,
-   "venueKey": "parken-kulturhus",
-   "lat": 62.47278,
-   "lng": 6.16012,
-   "image": "https://storage.googleapis.com/pim-ambio.appspot.com/clients%2F99quJPhXUw0ZIcexLfYv%2Fproductions%2F43180%2Fweb-square.webp?version=59DmCLArLzXRR+mAFIr00g==",
-   "origin": "auto",
-   "sources": [
-    "parken"
-   ],
-   "extIds": [
-    "parken:httpswwwparkenkulturhusnoprogram43180alesundsymfoniorkester:2026-11-29"
-   ],
-   "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-29",
-   "baseline": true
-  },
-  {
-   "id": "darling-west-lights-juleturne-2026-20261129-bergen",
-   "title": "Darling West: Lights – Juleturné 2026",
-   "kind": "annet",
-   "region": "Bergen",
-   "venue": "Kulturhuset i Bergen",
-   "city": "Bergen",
-   "start": "2026-11-29",
-   "end": null,
-   "time": "18:00",
-   "desc": "",
-   "bookUrl": "https://kulturhusetibergen.no/program/darling-west-lights-juleturne",
-   "status": "faa_igjen",
-   "salesStart": null,
-   "presaleStart": null,
-   "spotifyUrl": null,
-   "infoUrl": "https://kulturhusetibergen.no/program/darling-west-lights-juleturne",
-   "top": null,
-   "why": null,
-   "price": null,
-   "runOpen": false,
-   "isNew": false,
-   "screenings": null,
-   "venueKey": "kulturhuset-i-bergen",
-   "lat": 60.39431,
-   "lng": 5.32592,
-   "image": "http://static1.squarespace.com/static/6929cc456060b87a5bb409fc/6929f15f6d1b1f755f586039/69c2a06d86bf751d6a193bd0/1793190984359/DW-Lights26-SoMe-datoer-1920x1080px.jpg?format=1500w",
-   "origin": "auto",
-   "sources": [
-    "kulturhusetbergen"
-   ],
-   "extIds": [
-    "kulturhusetbergen:httpskulturhusetibergennoprogramdarlingwestlightsjuleturne:2026-11-29"
-   ],
-   "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-29",
-   "baseline": true
-  },
-  {
-   "id": "var-jul-molde",
-   "title": "Vår jul – med Rybak, Arredondo m.fl.",
-   "kind": "konsert",
-   "region": "Romsdal",
-   "venue": "Bjørnsonhuset",
-   "city": "Molde",
-   "venueKey": "bjornson",
-   "lat": 62.738,
-   "lng": 7.153,
-   "start": "2026-11-29",
-   "end": null,
-   "time": "18:00",
-   "desc": "Julekonsert med Alexander Rybak, Maria Arredondo, Christian Ingebrigtsen, Gaute Ormåsen og flere.",
-   "bookUrl": "https://www.eventim.no/eventseries/4027642/",
-   "status": "i_salg",
-   "salesStart": null,
-   "spotifyUrl": null,
-   "infoUrl": "https://www.moldepuls.com/eventkalender/vr-jul-i-molde-2026",
-   "top": null,
-   "why": null,
-   "price": null,
-   "runOpen": false,
-   "isNew": true,
-   "image": "https://static1.squarespace.com/static/663b6ccaa00f2f25e81db885/6641f40a9edb8870e5feb467/69948e5b9087000b31d0792d/1782816389545/V%C3%A5r+jul+i+Molde+2026+16+9.jpg?format=1500w",
-   "origin": "manuell",
-   "firstSeen": "2026-11-29"
-  },
-  {
-   "id": "adventskonsert-med-trondhjems-kvinnelige-20261129-trondheim",
-   "title": "Adventskonsert med Trondhjems Kvinnelige Studentersangforening",
-   "kind": "konsert",
-   "region": "Trondheim",
-   "venue": "Studentersamfundet",
-   "city": "Trondheim",
-   "start": "2026-11-29",
-   "end": null,
-   "time": "20:00",
-   "desc": "Hjertelig velkommen til adventskonsert med Trondhjems Kvinnelige Studentersangforening",
-   "bookUrl": "https://www.samfundet.no/arrangement/5863-adventskonsert-med-trondhjems-kvinnelige-studentersangforening",
-   "status": "ukjent",
-   "salesStart": null,
-   "presaleStart": null,
-   "spotifyUrl": null,
-   "infoUrl": "https://www.samfundet.no/arrangement/5863-adventskonsert-med-trondhjems-kvinnelige-studentersangforening",
-   "top": null,
-   "why": null,
-   "price": null,
-   "runOpen": false,
-   "isNew": false,
-   "screenings": null,
-   "venueKey": "studentersamfundet",
-   "lat": 63.4224,
-   "lng": 10.3951,
-   "image": null,
-   "origin": "auto",
-   "sources": [
-    "samfundet"
-   ],
-   "extIds": [
-    "samfundet:99db7899-da95-4ea2-9a70-3334edec0cdc:2026-11-29"
-   ],
-   "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-29",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -303,7 +133,7 @@
    "start": "2026-11-30",
    "end": "2027-01-16",
    "time": null,
-   "desc": "7 forestillinger over 7 dager",
+   "desc": "6 forestillinger over 6 dager",
    "bookUrl": "https://billetter.trondelag-teater.no/webshop/webticket/shop?event=3086",
    "status": "i_salg",
    "salesStart": null,
@@ -315,7 +145,7 @@
    "price": null,
    "runOpen": false,
    "isNew": false,
-   "screenings": 7,
+   "screenings": 6,
    "venueKey": "trondelag-teater-gamle-s",
    "lat": 63.4293,
    "lng": 10.3921,
@@ -328,7 +158,7 @@
     "trondelagteater-kal:run:kapteinnemosbibliotek|trondelagteatergamlescene"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -372,7 +202,7 @@
    "desc": "Oliver Lovrenski brakdebuterte med romanen Da vi var yngre. No kjem den til scenen med Aksel Hennie i registolen og rapparen Jonas Benyoub i rolla som Ivor.",
    "bookUrl": "https://www.detnorsketeatret.no/framsyningar/da-vi-var-yngre",
    "status": "utsolgt",
-   "salesStart": "2026-12-01",
+   "salesStart": "2026-12-04",
    "presaleStart": null,
    "spotifyUrl": null,
    "infoUrl": "https://www.detnorsketeatret.no/framsyningar/da-vi-var-yngre",
@@ -381,7 +211,7 @@
    "price": null,
    "runOpen": false,
    "isNew": false,
-   "screenings": 24,
+   "screenings": 22,
    "venueKey": "det-norske-teatret-scene",
    "lat": 59.91521,
    "lng": 10.73864,
@@ -394,7 +224,7 @@
     "detnorsketeatret:run:davivaryngre|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -407,7 +237,7 @@
    "start": "2026-12-01",
    "end": "2026-12-28",
    "time": null,
-   "desc": "12 forestillinger over 12 dager",
+   "desc": "11 forestillinger over 11 dager",
    "bookUrl": "https://billetter.trondelag-teater.no/webshop/webticket/shop?event=3279",
    "status": "i_salg",
    "salesStart": null,
@@ -419,7 +249,7 @@
    "price": null,
    "runOpen": false,
    "isNew": false,
-   "screenings": 12,
+   "screenings": 11,
    "venueKey": "trondelag-teater-hovedsc",
    "lat": 63.4293,
    "lng": 10.3921,
@@ -432,7 +262,7 @@
     "trondelagteater-kal:run:fannyogalexander|trondelagteaterhovedscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -447,8 +277,8 @@
    "time": null,
    "desc": "Ane Dahl Torp og Sjur Miljeteig har gjort Arne Garborgs nasjonalepos om til ei eksplosiv og suggererande framsyning som har hausta glitrande kritikkar.",
    "bookUrl": "https://www.detnorsketeatret.no/framsyningar/haugtussa",
-   "status": "ukjent",
-   "salesStart": "2026-12-01",
+   "status": "i_salg",
+   "salesStart": null,
    "presaleStart": null,
    "spotifyUrl": null,
    "infoUrl": "https://www.detnorsketeatret.no/framsyningar/haugtussa",
@@ -470,7 +300,7 @@
     "detnorsketeatret:run:haugtussa|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -508,7 +338,7 @@
     "trondelagteater-kal:run:stargate|trondelagteaterstudioscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -546,7 +376,7 @@
     "detnorsketeatret:run:denperfektepremieren|detnorsketeatretscene3"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -584,7 +414,7 @@
     "detnorsketeatret:run:dommedaggry|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -622,7 +452,7 @@
     "trondelagteater-kal:run:peergynt|trondelagteaterhovedscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -658,7 +488,7 @@
    "sources": [
     "trondelagteater-kal"
    ],
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "gutta-20261202-oslo",
@@ -695,7 +525,7 @@
     "detnorsketeatret:run:gutta|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -731,10 +561,11 @@
    ],
    "extIds": [
     "samfundet:d26c6160-db12-4733-b399-7e1d08a40281:2026-12-02",
-    "samfundet:1dbd1bea-f9eb-4827-8f19-7fd9d1db1ac3:2026-12-02"
+    "samfundet:1dbd1bea-f9eb-4827-8f19-7fd9d1db1ac3:2026-12-02",
+    "samfundet:4c5e07aa-7cbf-4da8-8085-57d417d9a3b3:2026-12-02"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -772,7 +603,7 @@
     "detnorsketeatret:run:cabaret|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -810,7 +641,7 @@
     "detnorsketeatret:run:husjomfru|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -848,7 +679,7 @@
     "detnorsketeatret:run:lunsjlyrikk|detnorsketeatretbikuben"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -884,10 +715,11 @@
    ],
    "extIds": [
     "samfundet:b3a1dd96-2b2b-43ca-b507-12e87a68ad20:2026-12-03",
-    "samfundet:c02c694f-6438-48b8-a7d8-f066e4f68036:2026-12-03"
+    "samfundet:c02c694f-6438-48b8-a7d8-f066e4f68036:2026-12-03",
+    "samfundet:202a55af-debe-43a9-8fdc-9e49a0d2f968:2026-12-03"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -953,7 +785,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramkalandra:2026-12-04"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1047,7 +879,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramlunahorns:2026-12-05"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1196,10 +1028,11 @@
    ],
    "extIds": [
     "samfundet:0b1e4ddf-f1c3-4d2e-b46c-1cead3b9f09f:2026-12-06",
-    "samfundet:47bf46ab-e467-4721-bd4c-fe07acd62591:2026-12-06"
+    "samfundet:47bf46ab-e467-4721-bd4c-fe07acd62591:2026-12-06",
+    "samfundet:733be8b7-39a6-4733-83e3-c0a03134d569:2026-12-06"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1270,6 +1103,43 @@
    "baseline": true
   },
   {
+   "id": "julefrokost-20261207-trondheim",
+   "title": "Julefrokost!",
+   "kind": "annet",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2026-12-07",
+   "end": null,
+   "time": "07:30",
+   "desc": "Denne desembermandagen inviterer vi til Julefrokost med styret! Kom innom Edgar for å løse morgenkviss med gratis kopp kaffe, frokost, julegrøt og live radio! 🎄",
+   "bookUrl": "https://www.samfundet.no/arrangement/5910-julefrokost",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5910-julefrokost",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:96f50b75-ffea-4603-87dd-d1c1a41cf361:2026-12-07"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
+  },
+  {
    "id": "ylvis-calle-20261208-alesund",
    "title": "Ylvis & Calle",
    "kind": "annet",
@@ -1304,7 +1174,7 @@
     "parken:httpswwwparkenkulturhusnoprogram48003ylviscalle:2026-12-08"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1342,7 +1212,7 @@
     "detnorsketeatret:run:eirosinisola|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1380,7 +1250,7 @@
     "parken:httpswwwparkenkulturhusnoprogram45560emilsollitangen:2026-12-09"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1418,7 +1288,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogrampaalflaatajulekonsert:2026-12-09"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1456,7 +1326,7 @@
     "parken:httpswwwparkenkulturhusnoprogram44479alexandrarotan:2026-12-10"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1522,7 +1392,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramrettfrajobbjazz1112:2026-12-11"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1560,7 +1430,7 @@
     "parken:httpswwwparkenkulturhusnoprogram49005gjermundlarsentrio:2026-12-11"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1626,7 +1496,7 @@
     "detnorsketeatret:run:juleroser|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1664,7 +1534,7 @@
     "detnorsketeatret:run:unnioggunnijulespesial|detnorsketeatretdetnorsketeatret"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1702,7 +1572,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramlordagsyoga1212:2026-12-12"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1740,7 +1610,7 @@
     "detnorsketeatret:httpswwwdetnorsketeatretnoframsyningarkreativteikneverkstad:2026-12-12"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1778,7 +1648,7 @@
     "parken:httpswwwparkenkulturhusnoprogram49425velvetchristmas:2026-12-12"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1872,7 +1742,7 @@
     "parken:httpswwwparkenkulturhusnoprogram44202christelalsos:2026-12-13"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1910,7 +1780,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramtrommesirkel1412:2026-12-14"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -1948,7 +1818,7 @@
     "parken:httpswwwparkenkulturhusnoprogram41531yogapiano:2026-12-15"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2015,7 +1885,7 @@
     "parken:httpswwwparkenkulturhusnoprogram44201adamdouglas:2026-12-16"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2053,7 +1923,7 @@
     "parken:httpswwwparkenkulturhusnoprogram43586christmaswithnordictenors2026:2026-12-17"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2175,7 +2045,7 @@
     "parken:httpswwwparkenkulturhusnoprogram46011evaweelskram:2026-12-18"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2213,7 +2083,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramknivogtaffel1812:2026-12-18"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2251,7 +2121,7 @@
     "parken:httpswwwparkenkulturhusnoprogram48634anitavalderhaugmgjester:2026-12-19"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2289,7 +2159,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramknivogtaffel1912:2026-12-19"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2327,7 +2197,7 @@
     "parken:httpswwwparkenkulturhusnoprogram46386snowingonmypiano:2026-12-20"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2356,7 +2226,7 @@
    "venueKey": "kulturhuset-i-bergen",
    "lat": 60.39431,
    "lng": 5.32592,
-   "image": "http://static1.squarespace.com/static/6929cc456060b87a5bb409fc/6929f15f6d1b1f755f586039/69c2a06d86bf751d6a193bd0/1796026682126/DW-Lights26-SoMe-datoer-1920x1080px.jpg?format=1500w",
+   "image": "http://static1.squarespace.com/static/6929cc456060b87a5bb409fc/6929f15f6d1b1f755f586039/69c2a06d86bf751d6a193bd0/1796117927320/DW-Lights26-SoMe-datoer-1920x1080px.jpg?format=1500w",
    "origin": "auto",
    "sources": [
     "kulturhusetbergen"
@@ -2365,7 +2235,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramdarlingwestlightsjuleturne:2026-12-21"
    ],
    "firstSeen": "2026-11-30",
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "studentenes-julaften-i-storsalen-20261224-trondheim",
@@ -2400,10 +2270,11 @@
    ],
    "extIds": [
     "samfundet:8cf843bc-ddef-48f8-8fde-527dac4e2509:2026-12-24",
-    "samfundet:149d6d21-444a-401f-a537-0f2f09a4f2f6:2026-12-24"
+    "samfundet:149d6d21-444a-401f-a537-0f2f09a4f2f6:2026-12-24",
+    "samfundet:18127d1f-75aa-491c-9ec1-3549dddd9595:2026-12-24"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2439,10 +2310,11 @@
    ],
    "extIds": [
     "samfundet:0e638b1f-10f5-447c-a9e6-8cdf1d534ac6:2026-12-26",
-    "samfundet:016f3b05-32e0-4d9e-993f-f157c33c8032:2026-12-26"
+    "samfundet:016f3b05-32e0-4d9e-993f-f157c33c8032:2026-12-26",
+    "samfundet:4127449b-2178-447e-ba2c-fc154b41b3fb:2026-12-26"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2508,7 +2380,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramblakk:2026-12-29"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2574,7 +2446,7 @@
     "trondelagteater-kal:run:knutsenogludvigsensnyttarskonsert|trondelagteaterhovedscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2612,7 +2484,7 @@
     "parken:httpswwwparkenkulturhusnoprogram45587johnhammersmark:2027-01-07"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2650,7 +2522,7 @@
     "parken:httpswwwparkenkulturhusnoprogram47759nydatotuvaronny:2027-01-13"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2688,8 +2560,82 @@
     "parken:httpswwwparkenkulturhusnoprogram49634oddnordstoga:2027-01-14"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
+  },
+  {
+   "id": "59-festivalen-2027-20270114-trondheim",
+   "title": "59-FESTIVALEN 2027",
+   "kind": "festival",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2027-01-14",
+   "end": null,
+   "time": "20:59",
+   "desc": "Kickstart semesteret med tre dager fullt av musikk. 59-Festivalen er endelig tilbake, på Vuelie. Du vil ikke går glipp av energiske konserter og et bredt spekter av musikk!",
+   "bookUrl": "https://www.samfundet.no/arrangement/5923-59-festivalen-2027",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5923-59-festivalen-2027",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:5b02b35f-c790-401f-ae39-dcb521b0a44d:2027-01-14"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
+  },
+  {
+   "id": "59-festivalen-torsdag-20270114-trondheim",
+   "title": "59-Festivalen // Torsdag",
+   "kind": "festival",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2027-01-14",
+   "end": null,
+   "time": "20:59",
+   "desc": "59-festivalen er tilbake med 9 konserter, for å sparke et nytt år og semesteret igang! Det blir 3 dager med full fest på Vuelie, med musikk fra hele det musikalske spekteret",
+   "bookUrl": "https://www.samfundet.no/arrangement/5922-59-festivalen-torsdag",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5922-59-festivalen-torsdag",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:cc151645-83f3-47da-8c7e-754fb51b5bf8:2027-01-14"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "donkeyboy",
@@ -2783,7 +2729,7 @@
     "parken:httpswwwparkenkulturhusnoprogram49424theshowmustgoon:2027-01-15"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2821,7 +2767,7 @@
     "detnorsketeatret:run:unnioggunnimalar|detnorsketeatretdetnorsketeatret"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2859,7 +2805,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51726jacobyoungtriomtorebrunborg:2027-01-16"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2953,7 +2899,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51384olereinlund:2027-01-17"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -2991,7 +2937,7 @@
     "detnorsketeatret:run:4000metersdjup|detnorsketeatretscene3"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3114,7 +3060,7 @@
    "sources": [
     "trondelagteater-kal"
    ],
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "resa-saffa-park-20270122-bergen",
@@ -3151,7 +3097,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramresasaffapark:2027-01-22"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3189,7 +3135,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogrampowerslaves:2027-01-22"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3255,7 +3201,7 @@
     "detnorsketeatret:run:einmidtsommarnattsdraum|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3293,7 +3239,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramsexmagickwizards:2027-01-23"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3308,8 +3254,8 @@
    "time": "18:30",
    "desc": "Tradisjonen tro feirer Ålesund symfoniorkester sammen med Aalesunds Operakor det nye året med festm...",
    "bookUrl": "https://www.parkenkulturhus.no/program/51631-nyttarskonserten/",
-   "status": "ukjent",
-   "salesStart": "2026-12-01",
+   "status": "i_salg",
+   "salesStart": null,
    "presaleStart": null,
    "spotifyUrl": null,
    "infoUrl": "https://www.parkenkulturhus.no/program/51631-nyttarskonserten/",
@@ -3331,7 +3277,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51631nyttarskonserten:2027-01-23"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3369,7 +3315,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramannalille:2027-01-23"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3407,7 +3353,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51791hvisdetskullekommeetmenneske:2027-01-28"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3473,7 +3419,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramstavangerkameratene:2027-01-28"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3511,7 +3457,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51792forstelinja:2027-01-28"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3549,7 +3495,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51794elskovmellomlinjene:2027-01-28"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3585,10 +3531,11 @@
    ],
    "extIds": [
     "samfundet:418a612a-7cf4-4a5d-ba3e-01b6d320c8d9:2027-01-29",
-    "samfundet:bebc48e4-d6e6-470f-8c79-655925f55570:2027-01-29"
+    "samfundet:bebc48e4-d6e6-470f-8c79-655925f55570:2027-01-29",
+    "samfundet:00f5cfc8-8445-4ed1-9746-ed352fa23f3a:2027-01-29"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3632,7 +3579,7 @@
    "time": null,
    "desc": "Eit heilt nytt stykke av den prisvinnande dramatikaren Arne Lygre (\"Tid for glede\", \"Meg nær\") ﻿om sorg, nærleik og relasjonar som står i fare for å rakne.",
    "bookUrl": "https://www.detnorsketeatret.no/framsyningar/lengt",
-   "status": "ukjent",
+   "status": "utsolgt",
    "salesStart": "2027-01-30",
    "presaleStart": null,
    "spotifyUrl": null,
@@ -3655,7 +3602,7 @@
     "detnorsketeatret:run:lengt|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3693,7 +3640,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51795sprakbruk:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3731,7 +3678,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51796leseklubbentilfyret100ar:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3769,7 +3716,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51799vindengjennomoss:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3807,7 +3754,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51800verdensettframoskva:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3845,7 +3792,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51802tatellingmedelling:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3881,10 +3828,11 @@
    ],
    "extIds": [
     "samfundet:e42e414e-8c23-4d91-bf8b-e2f29755ef0a:2027-01-30",
-    "samfundet:fa723383-f9da-42e1-9afb-0916ffccde11:2027-01-30"
+    "samfundet:fa723383-f9da-42e1-9afb-0916ffccde11:2027-01-30",
+    "samfundet:022b345b-324b-4bc4-aa69-686fc718a8ef:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3920,10 +3868,11 @@
    ],
    "extIds": [
     "samfundet:a49a0bdc-1e13-44c6-9bde-18c50de16e5e:2027-02-02",
-    "samfundet:c6dcfc63-a3df-403b-a717-91d7d49df561:2027-02-02"
+    "samfundet:c6dcfc63-a3df-403b-a717-91d7d49df561:2027-02-02",
+    "samfundet:2dcb2b23-9e54-4505-a3bb-8fe1159d2890:2027-02-02"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -3961,8 +3910,45 @@
     "parken:httpswwwparkenkulturhusnoprogram51672apningskonsert:2027-02-04"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
+  },
+  {
+   "id": "rasmus-og-verdens-beste-band-pa-studente-20270204-trondheim",
+   "title": "RASMUS OG VERDENS BESTE BAND på Studentersamfundet",
+   "kind": "annet",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2027-02-04",
+   "end": null,
+   "time": "20:00",
+   "desc": "«…det beste som har skjedd i norsk musikk for barn siden Knutsen og Ludvigsen»",
+   "bookUrl": "https://www.samfundet.no/arrangement/5921-rasmus-og-verdens-beste-band-pa-studentersamfundet",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5921-rasmus-og-verdens-beste-band-pa-studentersamfundet",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:d95180d6-2d2a-4339-86fa-71ccd7499b9c:2027-02-04"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "hamlet",
@@ -3997,7 +3983,7 @@
    "sources": [
     "trondelagteater-kal"
    ],
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "ivana-uten-baller-20270205-bergen",
@@ -4034,7 +4020,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramivanautenballer:2027-02-05"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4072,7 +4058,7 @@
     "parken:httpswwwparkenkulturhusnoprogram49087finntrefeil:2027-02-05"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4110,7 +4096,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51675pasporetavfolkemusikken:2027-02-05"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4148,8 +4134,45 @@
     "parken:httpswwwparkenkulturhusnoprogram51678duogvito:2027-02-06"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
+  },
+  {
+   "id": "sunniva-eller-hedvig-20270206-trondheim",
+   "title": "Sunniva eller Hedvig",
+   "kind": "annet",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2027-02-06",
+   "end": null,
+   "time": "18:00",
+   "desc": "Sitter du på stumpen lørdag 6.februar og lurer på hva i mille moses du skal gjøre? Da har vi tatt køddeshowet vårt tilbake til trondheim for dæ!",
+   "bookUrl": "https://www.samfundet.no/arrangement/5915-sunniva-eller-hedvig",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5915-sunniva-eller-hedvig",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:e11ab592-6fe0-41b9-a360-b0414f18c0ad:2027-02-06"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "festkveld-med-kammerorkesteret-20270206-alesund",
@@ -4186,7 +4209,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51670festkveldmedkammerorkesteret:2027-02-06"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4224,7 +4247,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51671kammermusikalsknachspiel:2027-02-06"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4260,10 +4283,11 @@
    ],
    "extIds": [
     "samfundet:09d0cbf2-1167-4fca-a98f-ceea8eb1dda8:2027-02-06",
-    "samfundet:df0bb8ff-5486-4271-8897-c75ab1ae0d4d:2027-02-06"
+    "samfundet:df0bb8ff-5486-4271-8897-c75ab1ae0d4d:2027-02-06",
+    "samfundet:c8c0f52c-31d0-48fa-9c17-a8a80d0a6a1e:2027-02-06"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4301,7 +4325,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51679avslutningskonsertoceana:2027-02-07"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4339,7 +4363,7 @@
     "parken:httpswwwparkenkulturhusnoprogram51526lydhoroscardanielson:2027-02-11"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4405,7 +4429,7 @@
     "parken:httpswwwparkenkulturhusnoprogram49633hvisgudvil:2027-02-12"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4471,7 +4495,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogrammixtapebacktothe90s:2027-02-12"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4596,7 +4620,7 @@
     "parken:httpswwwparkenkulturhusnoprogram49672gospelfest:2027-02-13"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4660,10 +4684,11 @@
    ],
    "extIds": [
     "samfundet:bb146249-92f0-4e86-a6a6-cc32d1d0012f:2027-02-13",
-    "samfundet:f8f43204-0c7e-484d-b866-da05aca4c028:2027-02-13"
+    "samfundet:f8f43204-0c7e-484d-b866-da05aca4c028:2027-02-13",
+    "samfundet:15b51ec2-8723-4f21-bd9f-f9e49b6fe1c3:2027-02-13"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4781,6 +4806,43 @@
    "firstSeen": "2026-11-28"
   },
   {
+   "id": "moddi-kajsa-balto-support-sara-fjeldvaer-20270218-trondheim",
+   "title": "Moddi + Kajsa Balto support Sara Fjeldvær",
+   "kind": "annet",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2027-02-18",
+   "end": null,
+   "time": "21:00",
+   "desc": "To folkekjære artister blir én når norske Moddi og samiske Kajsa Balto møtes i ord og musikk. Våren 2027 slippes «Árbemearka, Arvemerke», et musikalsk vennskapsalbum på tvers av språk og kulturer.",
+   "bookUrl": "https://www.samfundet.no/arrangement/5918-moddi-kajsa-balto-support-sara-fjeldvaer",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5918-moddi-kajsa-balto-support-sara-fjeldvaer",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:209e03e7-58c5-46c0-8f6c-a894ee6e2a50:2027-02-18"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
+  },
+  {
    "id": "knuste-krukken",
    "title": "Den knuste krukken",
    "kind": "teater",
@@ -4813,7 +4875,7 @@
    "sources": [
     "trondelagteater-kal"
    ],
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "ffdp",
@@ -4879,8 +4941,45 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramdelillos:2027-02-25"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
+  },
+  {
+   "id": "fransk-machete-med-stian-valen-20270225-trondheim",
+   "title": "Fransk machete med Stian Valen",
+   "kind": "annet",
+   "region": "Trondheim",
+   "venue": "Studentersamfundet",
+   "city": "Trondheim",
+   "start": "2027-02-25",
+   "end": null,
+   "time": "19:30",
+   "desc": "Soloshow med Stian Valen!",
+   "bookUrl": "https://www.samfundet.no/arrangement/5919-fransk-machete-med-stian-valen",
+   "status": "ukjent",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://www.samfundet.no/arrangement/5919-fransk-machete-med-stian-valen",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "studentersamfundet",
+   "lat": 63.4224,
+   "lng": 10.3951,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "samfundet"
+   ],
+   "extIds": [
+    "samfundet:b5f111ef-23c3-43fb-aae2-784f9f155e38:2027-02-25"
+   ],
+   "firstSeen": "2026-12-01",
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "bugge-bang-uncut-20270226-trondheim",
@@ -4915,10 +5014,11 @@
    ],
    "extIds": [
     "samfundet:45ea1359-578f-4c09-b13e-592dba72994f:2027-02-26",
-    "samfundet:23f3bdd8-194e-4e64-81b8-64b06bd8447f:2027-02-26"
+    "samfundet:23f3bdd8-194e-4e64-81b8-64b06bd8447f:2027-02-26",
+    "samfundet:88204378-b4aa-439c-9966-271dd4dca95b:2027-02-26"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -4956,7 +5056,7 @@
     "detnorsketeatret:run:helgasauge|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5023,7 +5123,7 @@
     "parken:httpswwwparkenkulturhusnoprogram47488kakejazz:2027-03-03"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5061,7 +5161,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramaphaca:2027-03-04"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5128,7 +5228,7 @@
     "detnorsketeatret:run:anglagard|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5166,7 +5266,7 @@
     "parken:httpswwwparkenkulturhusnoprogram48873iselinguttormsen:2027-03-05"
    ],
    "firstSeen": "2026-11-30",
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "alexx-alexxander",
@@ -5257,7 +5357,7 @@
    "sources": [
     "trondelagteater-kal"
    ],
-   "lastSeen": "2026-11-30"
+   "lastSeen": "2026-12-01"
   },
   {
    "id": "kjetil-mulelid-20270311-bergen",
@@ -5294,7 +5394,7 @@
     "kulturhusetbergen:httpskulturhusetibergennoprogramkjetilmulelid:2027-03-11"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5332,7 +5432,7 @@
     "detnorsketeatret:run:barnastryggingsrad|detnorsketeatretscene3"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5685,7 +5785,7 @@
     "trondelagteater-kal:prisonepisodes:2027-04-02:19:30"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5723,7 +5823,7 @@
     "trondelagteater-kal:prisonepisodes:2027-04-03:17:00"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5819,7 +5919,7 @@
     "trondelagteater-kal:idiotienshistorie:2027-04-07:18:00"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5857,7 +5957,7 @@
     "trondelagteater-kal:idiotienshistorie:2027-04-08:18:00"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5895,7 +5995,7 @@
     "detnorsketeatret:run:molotovkjaerleik|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5933,7 +6033,7 @@
     "detnorsketeatret:run:pippipasirkus|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -5971,7 +6071,7 @@
     "trondelagteater-kal:run:hellsbelle|trondelagteaterstudioscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -6241,7 +6341,7 @@
     "detnorsketeatret:run:hopecore|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -6949,7 +7049,7 @@
     "detnorsketeatret:run:beistetogbettina|detnorsketeatrethovudscenen"
    ],
    "firstSeen": "2026-11-29",
-   "lastSeen": "2026-11-30",
+   "lastSeen": "2026-12-01",
    "baseline": true
   },
   {
@@ -7103,7 +7203,7 @@
    "detnorsketeatret": "2026-11-29",
    "kulturhusetbergen": "2026-11-29"
   },
-  "lastRun": "2026-11-30T16:26+01:00",
+  "lastRun": "2026-12-01T23:37+01:00",
   "report": {
    "ticketmaster": {
     "name": "Ticketmaster.no",
@@ -7123,16 +7223,16 @@
     "ok": true,
     "found": 39,
     "placed": 39,
-    "added": 1,
-    "matched": 38
+    "added": 0,
+    "matched": 39
    },
    "samfundet": {
     "name": "Studentersamfundet i Trondhjem",
     "ok": true,
-    "found": 12,
-    "placed": 12,
-    "added": 0,
-    "matched": 12
+    "found": 18,
+    "placed": 18,
+    "added": 7,
+    "matched": 11
    },
    "detnorsketeatret": {
     "name": "Det Norske Teatret",
@@ -7147,8 +7247,8 @@
     "ok": true,
     "found": 20,
     "placed": 20,
-    "added": 1,
-    "matched": 19
+    "added": 0,
+    "matched": 20
    }
   }
  }
