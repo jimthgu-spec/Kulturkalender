@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T01:22+01:00",
+ "updated": "2026-12-16T16:25+01:00",
  "events": [
   {
    "id": "stargate",
@@ -398,7 +398,7 @@
    "time": null,
    "desc": "Ein bekmørk komedie om «gutta» og den nye verdsordenen. Sjå «Gutta» av Even Torgan på Det Norske Teatret!",
    "bookUrl": "https://www.detnorsketeatret.no/framsyningar/gutta",
-   "status": "i_salg",
+   "status": "utsolgt",
    "salesStart": null,
    "presaleStart": null,
    "spotifyUrl": null,
@@ -1191,7 +1191,8 @@
     "samfundet:c55150f9-d2ca-4559-b8d6-0ccac9f58cb2:2026-12-24",
     "samfundet:cc1a2079-b37c-4cb7-a13e-a7e2b58c23a7:2026-12-24",
     "samfundet:22db9cec-e140-4c4e-89cd-89301d3126d9:2026-12-24",
-    "samfundet:ad53e534-df57-4186-9e01-b40f85dbb2e5:2026-12-24"
+    "samfundet:ad53e534-df57-4186-9e01-b40f85dbb2e5:2026-12-24",
+    "samfundet:bd75a4ec-0157-422b-8c07-571d4110de59:2026-12-24"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -1244,7 +1245,8 @@
     "samfundet:c5980b1e-3031-4fc6-ac16-fabcc6480980:2026-12-26",
     "samfundet:6872c4ae-d5d5-4a5a-91e0-cf8b0b18c101:2026-12-26",
     "samfundet:c326a1c6-8bcc-4668-9a47-a7743aa03aef:2026-12-26",
-    "samfundet:89666af7-85d8-40ea-8562-f20ffd805d0f:2026-12-26"
+    "samfundet:89666af7-85d8-40ea-8562-f20ffd805d0f:2026-12-26",
+    "samfundet:f14a3c7a-424e-4448-a2de-6e1f87897171:2026-12-26"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -1690,7 +1692,8 @@
     "samfundet:124cbd8b-0ab6-4cb6-90fb-1a3a75a14343:2027-01-14",
     "samfundet:5a462cc5-fcda-458c-a8af-9f7316b5775a:2027-01-14",
     "samfundet:79e10926-d9cf-416b-97d2-4809c8028552:2027-01-14",
-    "samfundet:41d902e4-5300-4fae-ab14-ffa962ba15e6:2027-01-14"
+    "samfundet:41d902e4-5300-4fae-ab14-ffa962ba15e6:2027-01-14",
+    "samfundet:a73741f1-4af3-43c6-a94e-b13c510a0e4c:2027-01-14"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-16"
@@ -1740,7 +1743,8 @@
     "samfundet:c02a5d81-1b44-4b08-9893-c2d2bbf7641d:2027-01-14",
     "samfundet:bc265124-8295-4ded-879c-8f0c8532229a:2027-01-14",
     "samfundet:d26eec4d-68e8-4e25-bc9c-0722c22a1769:2027-01-14",
-    "samfundet:e2c60d3c-34d9-450e-b592-3746e26333b8:2027-01-14"
+    "samfundet:e2c60d3c-34d9-450e-b592-3746e26333b8:2027-01-14",
+    "samfundet:487bb4e8-11e9-41dd-9b93-3d2546099e73:2027-01-14"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-16"
@@ -1872,7 +1876,8 @@
     "samfundet"
    ],
    "extIds": [
-    "samfundet:0f6973be-6684-4ef2-b6fd-0185acc746b8:2027-01-15"
+    "samfundet:0f6973be-6684-4ef2-b6fd-0185acc746b8:2027-01-15",
+    "samfundet:ea970435-968b-4b5e-a3be-27464a246fbd:2027-01-15"
    ],
    "firstSeen": "2026-12-16",
    "lastSeen": "2026-12-16"
@@ -2050,7 +2055,8 @@
     "samfundet"
    ],
    "extIds": [
-    "samfundet:b036e128-3a93-45d0-903c-a22ce8dd7484:2027-01-16"
+    "samfundet:b036e128-3a93-45d0-903c-a22ce8dd7484:2027-01-16",
+    "samfundet:cd2eca81-4a4f-4d36-8390-f2edbe9bef73:2027-01-16"
    ],
    "firstSeen": "2026-12-16",
    "lastSeen": "2026-12-16"
@@ -2949,7 +2955,8 @@
     "samfundet:01b70956-9270-4e3a-b8a8-95ed514d424b:2027-01-29",
     "samfundet:023344a2-30f2-497d-a4c7-a194bdbf6014:2027-01-29",
     "samfundet:5f2e5d82-201b-4c5a-9b7a-222b9063166c:2027-01-29",
-    "samfundet:50a2c8fd-1e7c-4bdc-ab0c-8596f52b339e:2027-01-29"
+    "samfundet:50a2c8fd-1e7c-4bdc-ab0c-8596f52b339e:2027-01-29",
+    "samfundet:9bc75dcb-2aa2-41cb-aee5-f9f390811bfd:2027-01-29"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -3259,7 +3266,8 @@
     "samfundet:ebd3fa22-e7ff-4a68-bfa5-8ff5af00a185:2027-01-30",
     "samfundet:7596991c-134b-4486-b535-be01a306ac2e:2027-01-30",
     "samfundet:d70b446c-dd50-4c3b-9a58-74751e52e8c8:2027-01-30",
-    "samfundet:e0b9f53a-c312-4433-9b87-1302b58b5250:2027-01-30"
+    "samfundet:e0b9f53a-c312-4433-9b87-1302b58b5250:2027-01-30",
+    "samfundet:f48ea385-36e1-4d0e-a643-a6ba9967b57f:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -3312,7 +3320,8 @@
     "samfundet:0a447bfa-fa89-4d5b-b6a9-75b5b92e2518:2027-02-02",
     "samfundet:afd852f3-354b-42bb-b537-5b6af641ef8e:2027-02-02",
     "samfundet:e59800aa-b3e7-4f94-9536-8731f6245bf9:2027-02-02",
-    "samfundet:4629ebc1-1ef3-4ddd-90e5-4094700821dc:2027-02-02"
+    "samfundet:4629ebc1-1ef3-4ddd-90e5-4094700821dc:2027-02-02",
+    "samfundet:b0aad0b2-74f9-44f1-9b45-a545fda8ae36:2027-02-02"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -3401,7 +3410,8 @@
     "samfundet:1038cc69-26d6-4ef6-9848-87b59087b96e:2027-02-04",
     "samfundet:ca53ecf7-2a80-48ad-bfd7-12ba5e3010c1:2027-02-04",
     "samfundet:ffd3fb79-4548-4c45-8117-d4032f968b95:2027-02-04",
-    "samfundet:8f79a505-deaa-4a64-8fe7-bb88350b1293:2027-02-04"
+    "samfundet:8f79a505-deaa-4a64-8fe7-bb88350b1293:2027-02-04",
+    "samfundet:23ce7bff-1e9d-44fe-ade1-50b3d390c92c:2027-02-04"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-16"
@@ -3638,7 +3648,8 @@
     "samfundet:fedef7a1-ba14-4be6-a963-4ada4c790e31:2027-02-06",
     "samfundet:5b70187c-d024-401e-9051-7ca92be9c65f:2027-02-06",
     "samfundet:8bc1b144-1131-4bb5-b5b2-a232071e5053:2027-02-06",
-    "samfundet:6cf010d1-7537-4809-801a-fe4a596e188a:2027-02-06"
+    "samfundet:6cf010d1-7537-4809-801a-fe4a596e188a:2027-02-06",
+    "samfundet:e86cfd61-bd69-4677-bcb1-8d76f26893bd:2027-02-06"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-16"
@@ -3840,7 +3851,8 @@
     "samfundet:55596190-9734-4b7c-9820-8aedcfcf3a7c:2027-02-06",
     "samfundet:cb10fb3c-2aad-44bf-9702-2e0fa3af7855:2027-02-06",
     "samfundet:9bccbbb0-5dcb-416d-b488-8711e173b2e6:2027-02-06",
-    "samfundet:553039f0-656f-45c6-8280-43ff0f9e265a:2027-02-06"
+    "samfundet:553039f0-656f-45c6-8280-43ff0f9e265a:2027-02-06",
+    "samfundet:6ad7ca1e-f880-45f2-a0f1-c8a971d7934a:2027-02-06"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -4328,7 +4340,8 @@
     "samfundet:95f63f2a-c24c-481b-a4b4-41bc6b2f66e2:2027-02-13",
     "samfundet:79b21502-448e-4903-99e0-3e1ffc32f793:2027-02-13",
     "samfundet:ab47eb51-223f-4988-bfeb-aaebbf75fe0b:2027-02-13",
-    "samfundet:06054535-a435-4c95-965f-6c7d68ebe57e:2027-02-13"
+    "samfundet:06054535-a435-4c95-965f-6c7d68ebe57e:2027-02-13",
+    "samfundet:d92f2220-9d4b-4fc5-8fdf-edd003a980ed:2027-02-13"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -4530,7 +4543,8 @@
     "samfundet:01a0cc62-5ed2-4990-beb2-d85c70af04b5:2027-02-18",
     "samfundet:c2836142-a957-4192-a4da-84b8f5863231:2027-02-18",
     "samfundet:fad2fb6a-edc9-4131-a522-b06436edeb41:2027-02-18",
-    "samfundet:e7c26cf9-f76d-4f85-820f-d89bf3a6807e:2027-02-18"
+    "samfundet:e7c26cf9-f76d-4f85-820f-d89bf3a6807e:2027-02-18",
+    "samfundet:f99b8916-5501-4111-a595-14c4dbc4ede6:2027-02-18"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-16"
@@ -4644,7 +4658,8 @@
     "samfundet:38bc8386-ca36-4955-8b82-666c0bc6f97a:2027-02-25",
     "samfundet:f34377cd-aae2-42f7-9dea-19f4c8a1d49c:2027-02-25",
     "samfundet:2f4ee9ac-eb25-42e5-b5bf-20883588443e:2027-02-25",
-    "samfundet:17176b92-2479-4717-943d-e520b8f76870:2027-02-25"
+    "samfundet:17176b92-2479-4717-943d-e520b8f76870:2027-02-25",
+    "samfundet:96cbf5e7-88cd-486e-987d-5bb20e7b24af:2027-02-25"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-16"
@@ -4696,7 +4711,8 @@
     "samfundet:acdf7c74-82f3-413d-adba-9f3c30a9dd62:2027-02-26",
     "samfundet:89024f64-7245-4850-b169-4f1a3143f672:2027-02-26",
     "samfundet:d5211a27-2401-4d79-a359-32de5e642c44:2027-02-26",
-    "samfundet:548349cd-5628-4f17-8314-4bc63e688498:2027-02-26"
+    "samfundet:548349cd-5628-4f17-8314-4bc63e688498:2027-02-26",
+    "samfundet:1efdf3a9-b209-432a-828f-f087ea6adbd1:2027-02-26"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
@@ -5688,7 +5704,8 @@
     "samfundet:3c652d6f-8daa-49ac-8cd1-a7a7a30dfed8:2027-04-03",
     "samfundet:0669876f-f9dd-4db6-a76b-827c7a8bae43:2027-04-03",
     "samfundet:5c9e4eb3-0043-4101-8fcf-4c5e59905011:2027-04-03",
-    "samfundet:5bdd7edc-b4bf-4a87-8473-1aed91ea5752:2027-04-03"
+    "samfundet:5bdd7edc-b4bf-4a87-8473-1aed91ea5752:2027-04-03",
+    "samfundet:ff9dd52d-295d-4287-b142-2f2d84a21799:2027-04-03"
    ],
    "firstSeen": "2026-12-04",
    "lastSeen": "2026-12-16"
@@ -5873,6 +5890,43 @@
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-16",
    "baseline": true
+  },
+  {
+   "id": "rotter-og-spor-20270417-trondheim",
+   "title": "Røtter og spor",
+   "kind": "teater",
+   "region": "Trondheim",
+   "venue": "Trøndelag Teater, Teatergata unummerert",
+   "city": "Trondheim",
+   "start": "2027-04-17",
+   "end": null,
+   "time": "13:00",
+   "desc": "",
+   "bookUrl": "https://billetter.trondelag-teater.no/webshop/webticket/shop?event=3379",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://billetter.trondelag-teater.no/webshop/webticket/shop?event=3379",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": true,
+   "screenings": null,
+   "venueKey": "trondelag-teater-teaterg",
+   "lat": 63.4293,
+   "lng": 10.3921,
+   "image": null,
+   "origin": "auto",
+   "sources": [
+    "trondelagteater-kal"
+   ],
+   "extIds": [
+    "trondelagteater-kal:rotterogspor:2027-04-17:13:00"
+   ],
+   "firstSeen": "2026-12-16",
+   "lastSeen": "2026-12-16"
   },
   {
    "id": "hell-s-belle-20270420-trondheim",
@@ -7078,7 +7132,7 @@
    "detnorsketeatret": "2026-11-29",
    "kulturhusetbergen": "2026-11-29"
   },
-  "lastRun": "2026-12-16T01:22+01:00",
+  "lastRun": "2026-12-16T16:25+01:00",
   "report": {
    "ticketmaster": {
     "name": "Ticketmaster.no",
@@ -7098,16 +7152,16 @@
     "ok": true,
     "found": 40,
     "placed": 40,
-    "added": 1,
-    "matched": 39
+    "added": 0,
+    "matched": 40
    },
    "samfundet": {
     "name": "Studentersamfundet i Trondhjem",
     "ok": true,
     "found": 17,
     "placed": 17,
-    "added": 2,
-    "matched": 15
+    "added": 0,
+    "matched": 17
    },
    "detnorsketeatret": {
     "name": "Det Norske Teatret",
@@ -7122,8 +7176,8 @@
     "ok": true,
     "found": 20,
     "placed": 20,
-    "added": 1,
-    "matched": 19
+    "added": 0,
+    "matched": 20
    }
   }
  }
