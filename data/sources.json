@@ -87,6 +87,33 @@
   "why": "Testet 2026-11-29: /program gir 404 utenom sesong"
  },
  {
+  "id": "aukra-dx",
+  "name": "Aukra kulturhus",
+  "type": "dx",
+  "url": "https://aukrakulturhus.no",
+  "pages": [
+   "kulturprogram"
+  ],
+  "venue": "Aukra kulturhus",
+  "city": "Aukra",
+  "lat": 62.785,
+  "lng": 6.92
+ },
+ {
+  "id": "aukrakino-dx",
+  "name": "Aukra kino",
+  "type": "dx",
+  "url": "https://aukrakulturhus.no",
+  "pages": [
+   "kinoprogram"
+  ],
+  "venue": "Aukra kino (Wickssalen)",
+  "city": "Aukra",
+  "lat": 62.785,
+  "lng": 6.92,
+  "kind": "kino"
+ },
+ {
   "id": "aukrakulturhus",
   "name": "Aukra kulturhus",
   "type": "jsonld",
