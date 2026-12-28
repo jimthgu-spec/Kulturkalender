@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:04+01:00",
+ "updated": "2026-12-28T15:25+01:00",
  "events": [
   {
    "id": "stargate",
@@ -754,6 +754,82 @@
    "baseline": true
   },
   {
+   "id": "the-angry-birds-movie-3-20270103-aukra",
+   "title": "The Angry Birds Movie 3",
+   "kind": "kino",
+   "region": "Romsdal",
+   "venue": "Aukra kino (Wickssalen)",
+   "city": "Aukra",
+   "start": "2027-01-03",
+   "end": "2027-01-10",
+   "time": null,
+   "desc": "Angry Birds er tilbake, nå med nye fuglunger!",
+   "bookUrl": "https://aukrakulturhus.no/the-angry-birds-movie-3-DXM20251036",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/the-angry-birds-movie-3-DXM20251036",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": 2,
+   "venueKey": "aukra-kino-wickssalen",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/217098.jpg?w=270&h=480&fit=crop&auto=compress&crop=faces,top",
+   "origin": "auto",
+   "sources": [
+    "aukrakino-dx"
+   ],
+   "extIds": [
+    "aukrakino-dx:kino:theangrybirdsmovie3|aukrakinowickssalen"
+   ],
+   "firstSeen": "2026-12-28",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
+   "id": "wicker-20270103-aukra",
+   "title": "Wicker",
+   "kind": "kino",
+   "region": "Romsdal",
+   "venue": "Aukra kino (Wickssalen)",
+   "city": "Aukra",
+   "start": "2027-01-03",
+   "end": "2027-01-10",
+   "time": null,
+   "desc": "Olivia Colman og Alexander Skarsgård i en sjarmerende og underfundig romantisk komedie om kjærlighet, ensomhet og en svært uvanlig drømmeprins",
+   "bookUrl": "https://aukrakulturhus.no/wicker-DXM20260187",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/wicker-DXM20260187",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": 2,
+   "venueKey": "aukra-kino-wickssalen",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/217491.jpg?w=270&h=480&fit=crop&auto=compress&crop=faces,top",
+   "origin": "auto",
+   "sources": [
+    "aukrakino-dx"
+   ],
+   "extIds": [
+    "aukrakino-dx:kino:wicker|aukrakinowickssalen"
+   ],
+   "firstSeen": "2026-12-28",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
    "id": "john-hammersmark-20270107-alesund",
    "title": "John Hammersmark",
    "kind": "annet",
@@ -788,6 +864,44 @@
     "parken:httpswwwparkenkulturhusnoprogram45587johnhammersmark:2027-01-07"
    ],
    "firstSeen": "2026-11-29",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
+   "id": "keramikk-kurs-lage-20270109-aukra",
+   "title": "Keramikk Kurs (Lage)",
+   "kind": "annet",
+   "region": "Romsdal",
+   "venue": "Aukra kulturhus, Marbakken",
+   "city": "Aukra",
+   "start": "2027-01-09",
+   "end": null,
+   "time": "10:00",
+   "desc": "",
+   "bookUrl": "https://checkout.ebillett.no/419/events/13420/purchase?kanal=dxf",
+   "status": "utsolgt",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/keramikk-kurs-lager-p3kee4",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": null,
+   "venueKey": "aukra-kulturhus-marbakke",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/219176.jpg?w=370&h=207&fit=crop&auto=compress",
+   "origin": "auto",
+   "sources": [
+    "aukra-dx"
+   ],
+   "extIds": [
+    "aukra-dx:e-4190000013420"
+   ],
+   "firstSeen": "2026-12-28",
    "lastSeen": "2026-12-28",
    "baseline": true
   },
@@ -1016,7 +1130,8 @@
     "samfundet:0c1bdf61-fa5a-4dcf-8b72-e7e394de97b6:2027-01-13",
     "samfundet:dc223241-1cf1-4baf-b433-94bcce83ee36:2027-01-13",
     "samfundet:e290b832-90f7-4f97-b0de-5b0fa9f834d0:2027-01-13",
-    "samfundet:91428c0c-e083-48f2-bafc-fc70096a72c7:2027-01-13"
+    "samfundet:91428c0c-e083-48f2-bafc-fc70096a72c7:2027-01-13",
+    "samfundet:fbf3b48f-d7c6-4265-b34a-b1437c7ee652:2027-01-13"
    ],
    "firstSeen": "2026-12-22",
    "lastSeen": "2026-12-28"
@@ -1059,7 +1174,8 @@
     "samfundet:1aee8182-22ff-4141-8d0a-560c590c4bbc:2027-01-14",
     "samfundet:0908a964-a31f-4855-bb9c-57ce103c210f:2027-01-14",
     "samfundet:6b57829c-f70a-48ba-bcb8-acd1570dfed1:2027-01-14",
-    "samfundet:66c83eed-2a6b-47e6-b694-4234d181c77d:2027-01-14"
+    "samfundet:66c83eed-2a6b-47e6-b694-4234d181c77d:2027-01-14",
+    "samfundet:3ea35097-41f9-47f0-9853-b314e3145d3f:2027-01-14"
    ],
    "firstSeen": "2026-12-22",
    "lastSeen": "2026-12-28"
@@ -1160,7 +1276,8 @@
     "samfundet:9088005a-ab3c-49ee-be47-6581ca2377e8:2027-01-14",
     "samfundet:d65ccf00-b95a-4d07-adb6-2688ddf66f5e:2027-01-14",
     "samfundet:5cb8ba82-a7a7-4006-979f-03919e1b4f01:2027-01-14",
-    "samfundet:51b606e0-db0a-4f32-8213-3f62b0fc66a0:2027-01-14"
+    "samfundet:51b606e0-db0a-4f32-8213-3f62b0fc66a0:2027-01-14",
+    "samfundet:75a56a84-3cf2-4d1d-9222-9f6aae9213b2:2027-01-14"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-28"
@@ -1223,7 +1340,8 @@
     "samfundet:1b2683dd-caff-4f95-8131-51d1281cbba0:2027-01-14",
     "samfundet:ea6fcc42-6917-454d-ac04-48931f50efc0:2027-01-14",
     "samfundet:897cd36d-502e-4f25-b63f-a2264f226ce3:2027-01-14",
-    "samfundet:89513e34-0688-446a-a230-44e8cfffa72c:2027-01-14"
+    "samfundet:89513e34-0688-446a-a230-44e8cfffa72c:2027-01-14",
+    "samfundet:b9d5223b-4a8d-4854-8681-3eb3435743e1:2027-01-14"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-28"
@@ -1368,7 +1486,8 @@
     "samfundet:d387e2f6-9460-4f94-b03a-9c810c6a1448:2027-01-15",
     "samfundet:684fb6c9-a4b9-4290-bb48-04596b555424:2027-01-15",
     "samfundet:73a017df-c965-452c-9fa1-21f0168838e2:2027-01-15",
-    "samfundet:983abb29-3793-43cc-90d9-03f54a1d169f:2027-01-15"
+    "samfundet:983abb29-3793-43cc-90d9-03f54a1d169f:2027-01-15",
+    "samfundet:990383e6-0371-4f3a-947e-84c1e5cfa780:2027-01-15"
    ],
    "firstSeen": "2026-12-16",
    "lastSeen": "2026-12-28"
@@ -1559,7 +1678,8 @@
     "samfundet:ee52006e-8ce8-4149-973c-775b3b46ddac:2027-01-16",
     "samfundet:6ca5becb-beca-48ea-a6ab-ca558e736a9d:2027-01-16",
     "samfundet:bd5b26c1-fb50-4bcd-b223-bd70a2f2ac8d:2027-01-16",
-    "samfundet:51e4625a-ffef-46e2-b811-93f54db64cc4:2027-01-16"
+    "samfundet:51e4625a-ffef-46e2-b811-93f54db64cc4:2027-01-16",
+    "samfundet:04ea6e6e-990a-4eee-bf49-c2aea3faa223:2027-01-16"
    ],
    "firstSeen": "2026-12-16",
    "lastSeen": "2026-12-28"
@@ -1573,7 +1693,7 @@
    "city": "Aukra",
    "start": "2027-01-17",
    "end": null,
-   "time": null,
+   "time": "18:00",
    "desc": "Nyttårskonsert i Wickssalen.",
    "bookUrl": "https://aukrakulturhus.no/nyttarskonsert-td74xy#tickets",
    "status": "i_salg",
@@ -1590,7 +1710,14 @@
    "lng": 6.92,
    "image": "https://mff.dx.no/215697.png?w=1920&h=1080&auto=compress&fit=crop&crop=faces,top",
    "origin": "manuell",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "extIds": [
+    "aukra-dx:e-4190000011426"
+   ],
+   "sources": [
+    "aukra-dx"
+   ],
+   "lastSeen": "2026-12-28"
   },
   {
    "id": "ole-reinlund-20270117-alesund",
@@ -1627,6 +1754,82 @@
     "parken:httpswwwparkenkulturhusnoprogram51384olereinlund:2027-01-17"
    ],
    "firstSeen": "2026-11-29",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
+   "id": "det-mystiske-milliontyveriet-20270118-aukra",
+   "title": "Det mystiske milliontyveriet",
+   "kind": "kino",
+   "region": "Romsdal",
+   "venue": "Aukra kino (Wickssalen)",
+   "city": "Aukra",
+   "start": "2027-01-18",
+   "end": "2027-01-24",
+   "time": null,
+   "desc": "2 visninger over 2 dager",
+   "bookUrl": "https://aukrakulturhus.no/det-mystiske-milliontyveriet-DXM20260564",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/det-mystiske-milliontyveriet-DXM20260564",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": 2,
+   "venueKey": "aukra-kino-wickssalen",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/209111.png?w=270&h=480&fit=crop&auto=compress&crop=faces,top",
+   "origin": "auto",
+   "sources": [
+    "aukrakino-dx"
+   ],
+   "extIds": [
+    "aukrakino-dx:kino:detmystiskemilliontyveriet|aukrakinowickssalen"
+   ],
+   "firstSeen": "2026-12-28",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
+   "id": "frost-uten-sno-og-is-20270118-aukra",
+   "title": "Frost uten Snø og Is",
+   "kind": "kino",
+   "region": "Romsdal",
+   "venue": "Aukra kino (Wickssalen)",
+   "city": "Aukra",
+   "start": "2027-01-18",
+   "end": "2027-01-24",
+   "time": null,
+   "desc": "En storslått og nær film om en isbjørn og et menneske",
+   "bookUrl": "https://aukrakulturhus.no/frost-uten-sno-og-is-DXM20261077",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/frost-uten-sno-og-is-DXM20261077",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": 2,
+   "venueKey": "aukra-kino-wickssalen",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/221702.jpg?w=270&h=480&fit=crop&auto=compress&crop=faces,top",
+   "origin": "auto",
+   "sources": [
+    "aukrakino-dx"
+   ],
+   "extIds": [
+    "aukrakino-dx:kino:frostutensnoogis|aukrakinowickssalen"
+   ],
+   "firstSeen": "2026-12-28",
    "lastSeen": "2026-12-28",
    "baseline": true
   },
@@ -2413,6 +2616,44 @@
    "baseline": true
   },
   {
+   "id": "bygd-pa-kjaerlighet-20270129-aukra",
+   "title": "Bygd på kjærlighet",
+   "kind": "kino",
+   "region": "Romsdal",
+   "venue": "Aukra kino (Wickssalen)",
+   "city": "Aukra",
+   "start": "2027-01-29",
+   "end": "2027-02-07",
+   "time": null,
+   "desc": "2 visninger over 2 dager",
+   "bookUrl": "https://aukrakulturhus.no/bygd-pa-kjaerlighet-DXM20260488",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/bygd-pa-kjaerlighet-DXM20260488",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": 2,
+   "venueKey": "aukra-kino-wickssalen",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/218617.jpg?w=270&h=480&fit=crop&auto=compress&crop=faces,top",
+   "origin": "auto",
+   "sources": [
+    "aukrakino-dx"
+   ],
+   "extIds": [
+    "aukrakino-dx:kino:bygdpakjaerlighet|aukrakinowickssalen"
+   ],
+   "firstSeen": "2026-12-28",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
    "id": "erlend-loe-leser-kukene-kukane-20270129-trondheim",
    "title": "Erlend Loe leser \"Kukene/Kukane\"",
    "kind": "annet",
@@ -2472,7 +2713,8 @@
     "samfundet:21f3c2e8-0042-4ca0-a04e-7d3adeeeda42:2027-01-29",
     "samfundet:d8203899-aee6-42aa-bc09-74af3ec05203:2027-01-29",
     "samfundet:ac5ff216-3d88-4ae7-b860-1f2c86e5a2a6:2027-01-29",
-    "samfundet:01cd5863-e609-40b1-a893-0892ac91a9bc:2027-01-29"
+    "samfundet:01cd5863-e609-40b1-a893-0892ac91a9bc:2027-01-29",
+    "samfundet:12611167-9fa0-4aa1-8971-870a520f3fcb:2027-01-29"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-28",
@@ -2795,7 +3037,8 @@
     "samfundet:7e9d643a-bcf0-4f45-9f2f-2c5256c0d9c3:2027-01-30",
     "samfundet:3dd34e97-0819-4bac-8306-1b66ef471a93:2027-01-30",
     "samfundet:5abf5427-74ad-4939-8356-62b287004d58:2027-01-30",
-    "samfundet:d771fd1f-fcbe-4c1d-bb8a-430c844aaefd:2027-01-30"
+    "samfundet:d771fd1f-fcbe-4c1d-bb8a-430c844aaefd:2027-01-30",
+    "samfundet:2aabca63-78df-4f4e-8773-168500a49d85:2027-01-30"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-28",
@@ -2861,7 +3104,8 @@
     "samfundet:4bf8bb32-56a9-41dc-b3f0-723711ae9917:2027-02-02",
     "samfundet:6c80970b-9096-4ae5-99d3-5714bb4e417e:2027-02-02",
     "samfundet:63e8d664-a8eb-4420-83fc-ad60abe6c66c:2027-02-02",
-    "samfundet:58f3a03d-add7-49cb-beb0-75c97f1b9cc1:2027-02-02"
+    "samfundet:58f3a03d-add7-49cb-beb0-75c97f1b9cc1:2027-02-02",
+    "samfundet:6263883b-ab63-450d-a87c-4e301407fc0b:2027-02-02"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-28",
@@ -2963,7 +3207,8 @@
     "samfundet:286e58f3-072d-4929-a29f-e5883c6b0a7f:2027-02-04",
     "samfundet:be8fb115-dd85-4781-b6a5-97656862b02e:2027-02-04",
     "samfundet:6dc7e25d-1cce-46fc-8f7a-79bf7c1e562e:2027-02-04",
-    "samfundet:873599a6-7929-407c-8968-eed61694f6ff:2027-02-04"
+    "samfundet:873599a6-7929-407c-8968-eed61694f6ff:2027-02-04",
+    "samfundet:87b23ed1-a99c-4dd2-8efe-638f57cbbb66:2027-02-04"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-28"
@@ -3250,7 +3495,8 @@
     "samfundet:26792fc3-d46c-4b4f-ba9c-b74090dc49b4:2027-02-06",
     "samfundet:a937f43c-945f-404c-a8b0-1e95782475f7:2027-02-06",
     "samfundet:abf0373e-7231-40ab-99b8-e9cfe1a36641:2027-02-06",
-    "samfundet:5299ca00-afd4-4584-a958-abe218041e1b:2027-02-06"
+    "samfundet:5299ca00-afd4-4584-a958-abe218041e1b:2027-02-06",
+    "samfundet:4b87dae0-b987-404a-89d0-64ebbe35590b:2027-02-06"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-28"
@@ -3465,7 +3711,8 @@
     "samfundet:1c45b885-d160-45f8-b121-8e26c79a401d:2027-02-06",
     "samfundet:57d25042-285a-4e28-83ae-9cd3049dae56:2027-02-06",
     "samfundet:56e21a1d-3227-4530-b857-3dfe56f7a20e:2027-02-06",
-    "samfundet:07502ec0-5bef-4772-80ab-305b72327b67:2027-02-06"
+    "samfundet:07502ec0-5bef-4772-80ab-305b72327b67:2027-02-06",
+    "samfundet:bd9fecb3-ebbb-4e18-bb5a-b84db887d4e6:2027-02-06"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-28",
@@ -3946,7 +4193,8 @@
     "samfundet:80e1cc66-9ab2-44d7-832c-546b9fffc48f:2027-02-13",
     "samfundet:ceb9874c-f006-4a39-a594-16f0075353bf:2027-02-13",
     "samfundet:5e61a6bd-6c10-4d8b-ad65-f148f44746c1:2027-02-13",
-    "samfundet:1d5a931c-9815-4586-a39a-a9b95df90856:2027-02-13"
+    "samfundet:1d5a931c-9815-4586-a39a-a9b95df90856:2027-02-13",
+    "samfundet:eb533ae6-7b6c-4eef-884e-660ccba4998e:2027-02-13"
    ],
    "firstSeen": "2026-12-20",
    "lastSeen": "2026-12-28"
@@ -4011,7 +4259,8 @@
     "samfundet:ad9a7abc-08f0-494a-b85c-3481677b75ba:2027-02-13",
     "samfundet:3ff74e70-cb80-4759-a37b-e0b4c5fe4602:2027-02-13",
     "samfundet:4ff37179-0234-4d04-9782-f90b0566ea47:2027-02-13",
-    "samfundet:e79e1d55-5b79-4aeb-9773-8a82f814bf7b:2027-02-13"
+    "samfundet:e79e1d55-5b79-4aeb-9773-8a82f814bf7b:2027-02-13",
+    "samfundet:c094cb90-fda8-484e-89fb-3dee7346959e:2027-02-13"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-28",
@@ -4026,13 +4275,13 @@
    "city": "Aukra",
    "start": "2027-02-14",
    "end": null,
-   "time": null,
+   "time": "19:00",
    "desc": "Valentinskonsert i Wickssalen.",
    "bookUrl": "https://tikkio.com/locations/151197-alesund",
-   "status": "ukjent",
+   "status": "i_salg",
    "salesStart": null,
    "spotifyUrl": null,
-   "infoUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/konsert-kq5i7y",
    "top": null,
    "why": null,
    "price": null,
@@ -4043,7 +4292,14 @@
    "lng": 6.92,
    "image": "https://dx-cw-static-files.imgix.net/419/all-4-love---konsert-med-gossen-gospel-voices-sondag-14--februar-kl--19-00.png?w=1200&auto=compress",
    "origin": "manuell",
-   "firstSeen": "2026-11-28"
+   "firstSeen": "2026-11-28",
+   "extIds": [
+    "aukra-dx:e-4190000011801"
+   ],
+   "sources": [
+    "aukra-dx"
+   ],
+   "lastSeen": "2026-12-28"
   },
   {
    "id": "trommesirkel-20270215-bergen",
@@ -4263,7 +4519,8 @@
     "samfundet:bca6e646-3fce-4336-85af-c2b5742e9d5f:2027-02-18",
     "samfundet:b3c90deb-d6f1-4e6c-a04c-81d313e03107:2027-02-18",
     "samfundet:248eb800-f07a-4a19-9e9d-f3783df78ad0:2027-02-18",
-    "samfundet:8e4f10c2-7749-49b1-8cf4-624b8e0e9633:2027-02-18"
+    "samfundet:8e4f10c2-7749-49b1-8cf4-624b8e0e9633:2027-02-18",
+    "samfundet:69ac0776-0229-47be-b3ea-79e81c7d8ada:2027-02-18"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-28"
@@ -4464,7 +4721,8 @@
     "samfundet:a49d5030-41a7-457e-bda9-dc57473dc202:2027-02-25",
     "samfundet:7c56ee25-b4b4-416a-998e-eb9f1ac37148:2027-02-25",
     "samfundet:66f2eae1-94cd-46ef-9654-74295b7e2a70:2027-02-25",
-    "samfundet:da53e22f-62ff-4a76-a452-2190cd7d5440:2027-02-25"
+    "samfundet:da53e22f-62ff-4a76-a452-2190cd7d5440:2027-02-25",
+    "samfundet:56ab462e-f81b-4d60-91c6-53e52e5e20a8:2027-02-25"
    ],
    "firstSeen": "2026-12-01",
    "lastSeen": "2026-12-28"
@@ -4529,7 +4787,8 @@
     "samfundet:ee0e98ab-4d57-4059-8f46-0c7d67c567c7:2027-02-26",
     "samfundet:8db5e1ee-0b66-4fb8-901d-1e5f6756bb24:2027-02-26",
     "samfundet:61d9f866-46e9-4d6e-bb83-44f7df7c51f1:2027-02-26",
-    "samfundet:a5aab018-27cb-4f17-b77c-79858c04ca96:2027-02-26"
+    "samfundet:a5aab018-27cb-4f17-b77c-79858c04ca96:2027-02-26",
+    "samfundet:45d0b468-b78c-4080-a8d5-670ae68ef3cf:2027-02-26"
    ],
    "firstSeen": "2026-11-29",
    "lastSeen": "2026-12-28",
@@ -4570,6 +4829,44 @@
     "detnorsketeatret:run:helgasauge|detnorsketeatretscene2"
    ],
    "firstSeen": "2026-11-29",
+   "lastSeen": "2026-12-28",
+   "baseline": true
+  },
+  {
+   "id": "svanviken-teatret-vart-20270301-aukra",
+   "title": "Svanviken - Teatret vårt",
+   "kind": "teater",
+   "region": "Romsdal",
+   "venue": "Aukra kulturhus, Wickssalen - amfi",
+   "city": "Aukra",
+   "start": "2027-03-01",
+   "end": null,
+   "time": "19:00",
+   "desc": "",
+   "bookUrl": "https://checkout.ebillett.no/419/events/13438/purchase?kanal=dxf",
+   "status": "i_salg",
+   "salesStart": null,
+   "presaleStart": null,
+   "spotifyUrl": null,
+   "infoUrl": "https://aukrakulturhus.no/reservert-teater-r4wpw7",
+   "top": null,
+   "why": null,
+   "price": null,
+   "runOpen": false,
+   "isNew": false,
+   "screenings": null,
+   "venueKey": "aukra-kulturhus-wickssal",
+   "lat": 62.785,
+   "lng": 6.92,
+   "image": "https://mff.dx.no/220076.jpeg?w=370&h=207&fit=crop&auto=compress",
+   "origin": "auto",
+   "sources": [
+    "aukra-dx"
+   ],
+   "extIds": [
+    "aukra-dx:e-4190000013438"
+   ],
+   "firstSeen": "2026-12-28",
    "lastSeen": "2026-12-28",
    "baseline": true
   },
@@ -5683,7 +5980,8 @@
     "samfundet:205de261-00dc-4c97-8b59-c8d70728a9f1:2027-04-03",
     "samfundet:497d4e08-cfd0-460a-b3ea-d63199ccdccb:2027-04-03",
     "samfundet:809e95ce-85a4-4136-a712-f5faca1d4cae:2027-04-03",
-    "samfundet:36720092-6f9b-4215-9fe2-3436210ac2a0:2027-04-03"
+    "samfundet:36720092-6f9b-4215-9fe2-3436210ac2a0:2027-04-03",
+    "samfundet:d723b68c-736f-4da8-be02-96ccece716f9:2027-04-03"
    ],
    "firstSeen": "2026-12-04",
    "lastSeen": "2026-12-28"
@@ -7084,6 +7382,7 @@
   }
  ],
  "sources": [
+  "Aukra kino",
   "Aukra kulturhus",
   "Den Nationale Scene",
   "Det Norske Teatret",
@@ -7108,9 +7407,11 @@
    "parken": "2026-11-29",
    "samfundet": "2026-11-29",
    "detnorsketeatret": "2026-11-29",
-   "kulturhusetbergen": "2026-11-29"
+   "kulturhusetbergen": "2026-11-29",
+   "aukra-dx": "2026-12-28",
+   "aukrakino-dx": "2026-12-28"
   },
-  "lastRun": "2026-12-28T14:04+01:00",
+  "lastRun": "2026-12-28T15:25+01:00",
   "report": {
    "ticketmaster": {
     "name": "Ticketmaster.no",
@@ -7124,6 +7425,22 @@
     "placed": 18,
     "added": 0,
     "matched": 18
+   },
+   "aukra-dx": {
+    "name": "Aukra kulturhus",
+    "ok": true,
+    "found": 4,
+    "placed": 4,
+    "added": 2,
+    "matched": 2
+   },
+   "aukrakino-dx": {
+    "name": "Aukra kino",
+    "ok": true,
+    "found": 5,
+    "placed": 5,
+    "added": 5,
+    "matched": 0
    },
    "parken": {
     "name": "Parken kulturhus Ålesund",
