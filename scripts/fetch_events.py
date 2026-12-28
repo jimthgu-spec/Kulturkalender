@@ -780,7 +780,69 @@ def fetch_embedded(src, ctx):
     return out
 
 
-FETCHERS = {"embedded": fetch_embedded, "ticketmaster": fetch_ticketmaster, "jsonld": fetch_jsonld, "tribe": fetch_tribe, "ical": fetch_ical}
+# ---------------------------------------------------------------- DX-kulturhus (Gatsby page-data)
+
+DX_KIND = [("kino", "kino"), ("film", "kino"), ("konsert", "konsert"), ("teater", "teater"), ("revy", "teater"),
+           ("framsyning", "teater"), ("forestilling", "teater"), ("barn", "familie"), ("familie", "familie"),
+           ("humor", "standup"), ("standup", "standup"), ("stand-up", "standup"), ("festival", "festival")]
+
+
+def _dx_walk(o):
+    if isinstance(o, list):
+        for x in o:
+            yield from _dx_walk(x)
+    elif isinstance(o, dict):
+        if isinstance(o.get("title"), str) and isinstance(o.get("tickets"), list) and o["tickets"] \
+                and isinstance(o["tickets"][0], dict) and "date" in o["tickets"][0]:
+            yield o
+            return
+        for v in o.values():
+            if isinstance(v, (dict, list)):
+                yield from _dx_walk(v)
+
+
+def fetch_dx(src, ctx):
+    """Kulturhus på DX-plattformen (dx.no, billetter via ebillett). Programmet ligger som
+    JSON i /page-data/<side>/page-data.json, den samme fila nettsiden selv laster."""
+    base = src["url"].rstrip("/")
+    out = []
+    for page in src.get("pages", ["kulturprogram"]):
+        data = get_json(f"{base}/page-data/{page.strip('/')}/page-data.json")
+        n = 0
+        for prod in _dx_walk(data):
+            title = strip_html(prod["title"], 160)
+            if not title or SKIP_TITLE.search(title) or SPORT.search(title):
+                continue
+            cat = str(prod.get("category") or "")
+            kind = src.get("kind") or next((k for w, k in DX_KIND if w in cat.lower()), None) \
+                or guess_kind(cat, title, default="annet")
+            link = prod.get("link") or ""
+            info = urllib.parse.urljoin(base + "/", link) if link else None
+            img = prod.get("image") if isinstance(prod.get("image"), str) else None
+            for t in prod["tickets"]:
+                sd, st = parse_dt(str(t.get("date") or "").replace(" ", "T"))
+                if not sd:
+                    continue
+                n += 1
+                cnt = t.get("count")
+                status = ("utsolgt" if cnt == 0 else "faa_igjen" if isinstance(cnt, int) and cnt < 20
+                          else "i_salg" if t.get("link") else "ukjent")
+                loc = strip_html(t.get("location"), 60)
+                venue = src.get("venue") or ""
+                if loc and norm(loc) not in norm(venue):
+                    venue = f"{venue}, {loc}" if venue else loc
+                out.append({
+                    "title": title, "kind": kind, "venue": venue, "city": src.get("city", ""),
+                    "start": sd, "end": None, "time": st, "desc": strip_html(prod.get("description") or ""),
+                    "bookUrl": t.get("link") or info, "infoUrl": info, "status": status, "salesStart": None,
+                    "price": None, "lat": src.get("lat"), "lng": src.get("lng"), "image": img, "address": None,
+                    "extId": f"{src['id']}:{t.get('id') or norm(title) + sd}",
+                })
+        log(f"  {page}: {n} visninger/arrangementer")
+    return out
+
+
+FETCHERS = {"dx": fetch_dx, "embedded": fetch_embedded, "ticketmaster": fetch_ticketmaster, "jsonld": fetch_jsonld, "tribe": fetch_tribe, "ical": fetch_ical}
 
 
 # ---------------------------------------------------------------- sammenslåing
